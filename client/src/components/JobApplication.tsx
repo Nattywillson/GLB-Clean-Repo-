@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './JobApplication.css';
 
@@ -31,11 +31,11 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
     message: ''
   });
   const [showModal, setShowModal] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   // Form validation
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Full name is required';
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
@@ -50,12 +50,12 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
   };
 
   // Check if position is student-related
-  const isStudentPosition = (role) => {
+  const isStudentPosition = (role: string) => {
     return role && role.toLowerCase().includes('student');
   };
 
   // Check if email is personal (not educational)
-  const isPersonalEmail = (email) => {
+  const isPersonalEmail = (email: string) => {
     const educationalDomains = [
       '.edu', '.k12', '.ac.', '.university', '.college', '.school',
       'student.', 'alumni.', '.edu.', '.ac.uk', '.ac.ca', '.ac.au'
@@ -81,7 +81,7 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
   };
 
   // Handle form submission
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
       setShowModal(true);
@@ -90,7 +90,7 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
 
   // Generate mailto link
   const generateMailto = () => {
-    const subject = `Job Application – ${selectedRole} – ${formData.fullName}`;
+    const subject = `Job Application â€“ ${selectedRole} â€“ ${formData.fullName}`;
     const body = `Full Name: ${formData.fullName}
 Email: ${formData.email}
 Phone Number: ${formData.phone}
@@ -112,7 +112,7 @@ Message: ${formData.message}`;
 
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
+    visible: (i: number) => ({
       opacity: 1,
       y: 0,
       transition: { 
@@ -192,10 +192,10 @@ Message: ${formData.message}`;
                 whileTap="tap"
                 onClick={() => setSelectedRole(role)}
               >
-                <div className="job-application__role-icon">💼</div>
+                <div className="job-application__role-icon">ðŸ’¼</div>
                 <h3>{role}</h3>
                 <div className="job-application__role-check">
-                  {selectedRole === role && <span>✓</span>}
+                  {selectedRole === role && <span>âœ“</span>}
                 </div>
               </motion.div>
             ))}
@@ -238,7 +238,7 @@ Message: ${formData.message}`;
                   {errors.email && <span className="job-application__error">{errors.email}</span>}
                   {isStudentPosition(selectedRole) && (
                     <div className="job-application__email-notice">
-                      <p>⚠️ Educational emails (.edu, .k12, student emails) will be automatically rejected. Please use a personal email address.</p>
+                      <p>âš ï¸ Educational emails (.edu, .k12, student emails) will be automatically rejected. Please use a personal email address.</p>
                     </div>
                   )}
                 </div>
@@ -270,7 +270,7 @@ Message: ${formData.message}`;
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    rows="4"
+                    rows={4}
                     placeholder="Tell us about your interest and relevant experience..."
                   />
                 </div>
@@ -312,11 +312,11 @@ Message: ${formData.message}`;
                   className="job-application__modal-close"
                   onClick={() => setShowModal(false)}
                 >
-                  ×
+                  Ã—
                 </button>
                 
                 <div className="job-application__modal-content">
-                  <div className="job-application__modal-icon">👩‍💼</div>
+                  <div className="job-application__modal-icon">ðŸ‘©â€ðŸ’¼</div>
                   <h3>Thank You for Your Interest!</h3>
                   <p>Please email our HR team directly with your application details to continue the process.</p>
                   

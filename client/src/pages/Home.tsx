@@ -1,4 +1,4 @@
-import Navigation from "@/components/Navigation";
+﻿import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import ImpactMetrics from "@/components/ImpactMetrics";
 import ProgramCard from "@/components/ProgramCard";
@@ -6,263 +6,322 @@ import MemberSpotlight from "@/components/MemberSpotlight";
 import EventCard from "@/components/EventCard";
 import StoryCard from "@/components/StoryCard";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import AmbientBackground from "@/components/AmbientBackground";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import { Link } from "wouter";
-import { Users, Heart, Megaphone, DollarSign } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, Heart, Users, Megaphone, Sparkles, Quote } from "lucide-react";
+import { stories } from "@/data/stories";
+import { featuredEvents } from "@/data/events";
+import usePageMeta from "@/hooks/usePageMeta";
 
+const metrics = [
+  { value: "15,000+", label: "Members worldwide" },
+  { value: "$250M", label: "Grants awarded" },
+  { value: "85", label: "Countries reached" },
+  { value: "2M+", label: "Lives impacted" },
+];
 
+const programs = [
+  {
+    icon: Heart,
+    title: "Giving Circles",
+    description:
+      "Pool resources with women who share your values. Learn together, decide together, and fund work that lasts longer than a single grant cycle.",
+    link: "/programs",
+    image: "/assets/downloaded/giving-circles.jpg",
+  },
+  {
+    icon: Users,
+    title: "Mentorship & Leadership",
+    description:
+      "One-to-one mentorship, peer cohorts, and board readiness for women stepping into bigger rooms â€” with people who have been in them.",
+    link: "/programs",
+    image: "/assets/downloaded/mentorship-action.jpg",
+  },
+  {
+    icon: Megaphone,
+    title: "Advocacy",
+    description:
+      "Coordinated campaigns that change policy, not just headlines. Research, coalitions, and the patience to stay until enforcement.",
+    link: "/programs",
+    image: "/assets/downloaded/advocacy-workshop.jpg",
+  },
+];
+
+const members = [
+  {
+    name: "Natalie Willson",
+    title: "Board Chair",
+    location: "San Francisco, USA",
+    quote:
+      "Joining Global Women Rising connected me with leaders who share my conviction that generosity is a strategy, not a gesture. We fund differently because we learn together.",
+    image: "/assets/downloaded/natalie-willson.jpg",
+  },
+  {
+    name: "Li Wei Chen",
+    title: "Executive Director",
+    location: "Singapore",
+    quote:
+      "I came for the network and stayed for the rigour. Every grant we make is followed by a question about what actually changed.",
+    image: "/assets/leader1.png",
+  },
+  {
+    name: "Maria Rodriguez",
+    title: "Director of Programs",
+    location: "Mexico City, Mexico",
+    quote:
+      "The giving circles amplified our impact far beyond what any of us could do alone. Together we are building something that outlives us.",
+    image: "/assets/leader2.png",
+  },
+];
+
+const gallery = [
+  { src: "/assets/downloaded/women-leadership.jpg", label: "Leadership", span: "lg:col-span-2 lg:row-span-2" },
+  { src: "/assets/downloaded/women-mentoring.jpg", label: "Mentorship" },
+  { src: "/assets/downloaded/Women-Conference.jpg", label: "Gathering" },
+  { src: "/assets/downloaded/women-networking.jpg", label: "Network" },
+  { src: "/assets/downloaded/women-supporting.jpg", label: "Solidarity", span: "lg:col-span-2" },
+  { src: "/assets/downloaded/advocacy-workshop.jpg", label: "Advocacy" },
+];
 
 export default function Home() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in-up');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const elements = document.querySelectorAll('.animate-on-scroll');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-  const metrics = [
-    { value: "15,000+", label: "Members Worldwide" },
-    { value: "$250M", label: "Grants Awarded" },
-    { value: "85", label: "Countries Reached" },
-    { value: "2M+", label: "Lives Impacted" },
-  ];
-
-  const programs = [
-    {
-      icon: Heart,
-      title: "Giving Circles",
-      description: "Join collaborative giving groups that pool resources to fund high-impact initiatives supporting women and girls globally.",
-      link: "/programs",
-      image: "/assets/downloaded/giving-circles.jpg",
-    },
-    {
-      icon: Users,
-      title: "Mentorship & Leadership",
-      description: "Connect with experienced leaders for guidance, support, and professional development through our global mentorship network.",
-      link: "/programs",
-      image: "/assets/downloaded/mentorship-leadership.jpg",
-    },
-    {
-      icon: Megaphone,
-      title: "Advocacy",
-      description: "Amplify your voice and drive systemic change through coordinated advocacy campaigns for gender equality and women's rights.",
-      link: "/programs",
-      image: "/assets/downloaded/advocacy-workshop.jpg",
-    },
-  ];
-
-  const members = [
-    {
-      name: "Natalie Willson",
-      title: "CEO, Tech Innovation Fund",
-      location: "San Francisco, USA",
-      quote: "Joining Global Women Rising connected me with incredible leaders who share my passion for empowering the next generation of women entrepreneurs.",
-      image: "/assets/downloaded/natalie-willson.jpg"
-    },
-    {
-      name: "Li Wei Chen",
-      title: "Director of Social Impact",
-      location: "Singapore",
-      quote: "Through this community, I've found both mentors and mentees, creating a powerful network of support across continents.",
-      image: "/assets/leader1.png"
-    },
-    {
-      name: "Maria Rodriguez",
-      title: "Philanthropist & Advocate",
-      location: "Mexico City, Mexico",
-      quote: "The collective giving circles have amplified our impact far beyond what I could achieve alone. Together, we're creating real change.",
-      image: "/assets/leader2.png"
-    }
-  ];
+  usePageMeta({
+    title: "Global Women Rising â€” Empowering Women to Rise, Lead, and Thrive",
+    description:
+      "An international community of women leaders, changemakers and philanthropists accelerating gender equality through collective giving, mentorship and advocacy.",
+    path: "/",
+  });
 
   return (
-    <div className="min-h-screen page-transition">
+    <div className="relative">
+      <AmbientBackground />
       <Navigation />
-      
+
       <Hero
         image="/assets/hero-image.png"
         video="/assets/home.mp4"
-        title="Empowering Women to Rise, Lead, and Thrive"
-        subtitle="Global Women Rising is an international community of visionary women leaders, changemakers, and philanthropists accelerating gender equality through collective giving, mentorship, and advocacy."
+        size="full"
+        kicker="A global community since 2010"
+        title="Empowering women to rise, lead, and thrive"
+        subtitle="Global Women Rising is an international community of visionary women leaders, changemakers and philanthropists accelerating gender equality through collective giving, mentorship and advocacy."
       />
 
-      <ImpactMetrics metrics={metrics} />
+      <div className="relative -mt-14 z-10">
+        <ImpactMetrics metrics={metrics} />
+      </div>
 
-      {/* Video Background Section */}
-      <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src={"/assets/home.mp4"} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60" />
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <div className="animate-on-scroll">
-            <h2 className="text-5xl md:text-6xl font-serif font-light text-white mb-8">
-              Transforming Lives Together
-            </h2>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto mb-12 leading-relaxed">
-              Every day, women in our community are breaking barriers, creating opportunities, and lifting each other up. Join us in this powerful movement of change.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
-              <div className="animate-on-scroll bg-white/10 backdrop-blur-md rounded-xl p-8">
-                <h3 className="text-3xl font-bold mb-2">15,000+</h3>
-                <p className="text-white/90">Women Empowered</p>
+      {/* Who we are */}
+      <section className="relative py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
+            <Reveal direction="left" className="relative">
+              <div className="relative">
+                <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgba(11,51,63,.45)]">
+                  <img
+                    src="/assets/downloaded/women-leadership.jpg"
+                    alt="Women leaders in conversation"
+                    className="h-[26rem] w-full object-cover md:h-[32rem]"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute -bottom-8 -right-2 w-44 overflow-hidden rounded-3xl border-4 border-[#faf7f2] shadow-xl md:-right-8 md:w-56">
+                  <img
+                    src="/assets/downloaded/women-mentoring.jpg"
+                    alt="A mentor and mentee"
+                    className="h-40 w-full object-cover md:h-48"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="glass-strong absolute -left-3 top-8 hidden rounded-2xl px-5 py-4 md:block">
+                  <p className="font-serif text-3xl font-light text-primary">15k</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted-foreground">
+                    Women connected
+                  </p>
+                </div>
               </div>
-              <div className="animate-on-scroll bg-white/10 backdrop-blur-md rounded-xl p-8">
-                <h3 className="text-3xl font-bold mb-2">85</h3>
-                <p className="text-white/90">Countries Reached</p>
-              </div>
-              <div className="animate-on-scroll bg-white/10 backdrop-blur-md rounded-xl p-8">
-                <h3 className="text-3xl font-bold mb-2">$250M</h3>
-                <p className="text-white/90">Impact Created</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            </Reveal>
 
-      {/* Gallery Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-muted/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16 animate-on-scroll">
-            <h2 className="text-5xl md:text-6xl font-serif font-light mb-6">
-              Women Leading Change
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Witness the power of women coming together to create meaningful impact across the globe.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-leadership.jpg" alt="Women in leadership" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Leadership Excellence</h3>
-                </div>
+            <div>
+              <Reveal>
+                <p className="kicker">Who we are</p>
+                <h2 className="mt-5 font-serif text-4xl font-light leading-[1.05] text-balance md:text-5xl">
+                  A movement built on <span className="italic text-[#c6452c]">collective</span> power
+                </h2>
+                <p className="lede mt-6">
+                  We direct resources, expertise and influence toward the women and girls building change in their own
+                  communities. Not charity â€” partnership, with the patience to see it through.
+                </p>
+              </Reveal>
+
+              <div className="mt-10 space-y-5">
+                {[
+                  {
+                    title: "Give together",
+                    text: "Giving circles that pool capital and share the work of deciding where it goes.",
+                  },
+                  {
+                    title: "Grow together",
+                    text: "Mentorship and leadership programs matched by region, sector and ambition.",
+                  },
+                  {
+                    title: "Speak together",
+                    text: "Advocacy campaigns with a single evidence base and one list of asks.",
+                  },
+                ].map((item, index) => (
+                  <Reveal key={item.title} delay={index * 100} className="flex gap-4">
+                    <span className="mt-1 grid h-8 w-8 flex-none place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
+                      <Sparkles className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h3 className="font-medium text-foreground">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                    </div>
+                  </Reveal>
+                ))}
               </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-mentoring.jpg" alt="Women mentoring" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Mentorship Programs</h3>
-                </div>
-              </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-empowerment.jpg" alt="Women empowerment" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Global Empowerment</h3>
-                </div>
-              </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-networking.jpg" alt="Women networking" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Network Building</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Additional Gallery Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/hero-image.png" alt="Women collaboration" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Collaborative Impact</h3>
-                </div>
-              </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-supporting.jpg" alt="Women supporting women" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Supporting Each Other</h3>
-                </div>
-              </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-leadership.jpg" alt="Best friends supporting each other" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Best Friends</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <img src="/assets/downloaded/women-mentoring.jpg" alt="Women with love and support" className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Love & Support</h3>
-                </div>
-              </div>
-            </div>
-            <div className="animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl">
-                <video className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" autoPlay muted loop>
-                  <source src={"/assets/home.mp4"} type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="font-semibold">Women Together</h3>
-                </div>
-              </div>
+
+              <Reveal delay={200} className="mt-10">
+                <Link href="/about">
+                  <span className="inline-flex items-center gap-2 border-b border-[#c6452c]/40 pb-1 text-sm font-semibold text-[#c6452c] transition-colors hover:border-[#c6452c]">
+                    Read our story
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-32 bg-gradient-to-b from-muted/30 to-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-20 animate-on-scroll">
-            <h2 className="text-5xl md:text-6xl font-serif font-light mb-8">
-              Our Programs
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              We mobilize resources, expertise, and influence to create lasting change through strategic programs designed to empower women and girls everywhere.
-            </p>
-          </div>
+      {/* Programs */}
+      <section className="surface-soft relative overflow-hidden py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            kicker="What we do"
+            title="Three ways the work gets done"
+            lede="Each program is designed to compound: the relationships built in a giving circle become the network behind a policy campaign, and the mentor you meet becomes the person who names you in a room you are not in."
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="mt-16 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {programs.map((program, index) => (
-              <div key={program.title} className="fade-in-up hover-lift glass-card" style={{animationDelay: `${index * 0.2}s`}}>
+              <Reveal key={program.title} delay={index * 110}>
                 <ProgramCard {...program} />
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={200} className="mt-12 text-center">
+            <Link href="/programs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-white/60 px-7 py-3 text-sm font-medium text-foreground backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[#c6452c]/40 hover:text-[#c6452c]">
+                Explore all programs <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Statement band */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/assets/downloaded/leadership-summit.jpg"
+            alt=""
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(8,37,46,.92),rgba(11,61,75,.78)_45%,rgba(8,37,46,.9))]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
+            <div>
+              <Reveal>
+                <p className="kicker !text-[#f6b8a8]">Why it matters</p>
+                <h2 className="mt-5 font-serif text-4xl font-light leading-[1.05] text-white text-balance md:text-[3.4rem]">
+                  Transforming lives, one relationship at a time
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+                  Every day, women in this community break barriers, open doors and lift each other up. The change is
+                  rarely dramatic â€” it is a loan approved, a promotion offered, a law enforced.
+                </p>
+              </Reveal>
+
+              <div className="mt-10 grid grid-cols-3 gap-4">
+                {[
+                  { value: "15,000+", label: "Women empowered" },
+                  { value: "85", label: "Countries" },
+                  { value: "$250M", label: "Capital deployed" },
+                ].map((stat, index) => (
+                  <Reveal
+                    key={stat.label}
+                    delay={index * 100}
+                    className="glass-dark rounded-2xl px-4 py-6 text-center"
+                  >
+                    <p className="font-serif text-2xl font-light text-white md:text-3xl">{stat.value}</p>
+                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.16em] text-white/60">
+                      {stat.label}
+                    </p>
+                  </Reveal>
+                ))}
               </div>
+            </div>
+
+            <Reveal direction="right" className="glass-dark rounded-[2rem] p-8 md:p-10">
+              <Quote className="h-9 w-9 text-[#f6b8a8]/70" />
+              <blockquote className="mt-6 font-serif text-2xl font-light leading-snug text-white/95 md:text-[1.9rem]">
+                â€œThe grant didn't just fund our program â€” it validated our approach and brought three more funders to
+                the table.â€
+              </blockquote>
+              <div className="mt-8 flex items-center gap-4">
+                <img
+                  src="/assets/downloaded/natalie-willson.jpg"
+                  alt=""
+                  className="h-12 w-12 rounded-full object-cover ring-2 ring-white/30"
+                  loading="lazy"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-white">Dr. Amara Okafor</p>
+                  <p className="text-xs text-white/55">Women's Health Initiative, Nigeria</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="relative py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              align="left"
+              kicker="The community"
+              title="Women leading change"
+              lede="A movement looks like a room full of people who did not have to be there for each other â€” and chose to be anyway."
+              className="!mx-0"
+            />
+          </div>
+
+          <div className="mt-14 grid auto-rows-[13rem] grid-cols-2 gap-4 lg:grid-cols-4">
+            {gallery.map((image, index) => (
+              <Reveal
+                key={image.src + index}
+                delay={index * 70}
+                direction="scale"
+                className={`group relative overflow-hidden rounded-2xl ${image.span ?? ""}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.label}
+                  loading="lazy"
+                  className="img-zoom h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08252e]/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[.18em] text-white/90">
+                  {image.label}
+                </span>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -270,190 +329,80 @@ export default function Home() {
 
       <MemberSpotlight members={members} />
 
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-4xl md:text-5xl font-serif font-normal">
-              Upcoming Events
-            </h2>
+      {/* Events */}
+      <section className="surface-soft py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              align="left"
+              kicker="Come together"
+              title="Upcoming events"
+              className="!mx-0"
+            />
             <Link href="/events">
-              <Button variant="ghost" className="ripple-button hover-glow" data-testid="button-view-all-events">
-                View All →
-              </Button>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#c6452c]">
+                All events <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
           </div>
 
-          <div className="space-y-6">
-            <EventCard
-              title="Leadership Summit 2025"
-              date="March 15, 2025"
-              location="Virtual Event"
-              description="Join us for our annual leadership summit featuring keynote speakers, breakout sessions, and networking opportunities."
-              image="/assets/downloaded/advocacy.jpg"
-            />
-            <EventCard
-              title="Giving Circle Workshop"
-              date="March 22, 2025"
-              location="New York, USA"
-              description="Learn how to start or join a giving circle and maximize your philanthropic impact through collective action."
-              image="/assets/downloaded/mentorship-leadership.jpg"
-            />
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {featuredEvents.map((event, index) => (
+              <Reveal key={event.title} delay={index * 120}>
+                <EventCard {...event} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-4xl md:text-5xl font-serif font-normal">
-              Latest Stories
-            </h2>
+      {/* Stories */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading align="left" kicker="From the field" title="Latest stories" className="!mx-0" />
             <Link href="/stories">
-              <Button variant="ghost" className="ripple-button hover-glow" data-testid="button-view-all-stories">
-                View All →
-              </Button>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#c6452c]">
+                All stories <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <StoryCard
-              title="Empowering Women Entrepreneurs in Rural Communities"
-              excerpt="How our giving circles funded microloans that transformed an entire village's economy."
-              category="Impact Story"
-              date="February 10, 2025"
-              image="/assets/downloaded/giving-circles.jpg"
-              slug="empowering-women-entrepreneurs"
-            />
-            <StoryCard
-              title="Meet Our 2025 Mentorship Program Cohort"
-              excerpt="Introducing the inspiring leaders joining our global mentorship network this year."
-              category="Member Spotlight"
-              date="January 28, 2025"
-              image="/assets/downloaded/mentorship-leadership.jpg"
-              slug="2025-mentorship-cohort"
-            />
-            <StoryCard
-              title="Advocacy Wins: Policy Changes for Equal Pay"
-              excerpt="Our coordinated advocacy efforts led to new legislation in three countries."
-              category="Advocacy"
-              date="January 15, 2025"
-              image="/assets/downloaded/advocacy.jpg"
-              slug="advocacy-wins-equal-pay"
-            />
+          <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {stories.slice(0, 3).map((story, index) => (
+              <Reveal key={story.slug} delay={index * 110}>
+                <StoryCard {...story} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Video Stories Section */}
-      <section className="py-32 bg-gradient-to-b from-white to-muted/20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-20 animate-on-scroll">
-            <h2 className="text-5xl md:text-6xl font-serif font-light mb-8">
-              Stories in Motion
+      {/* Closing CTA */}
+      <section className="relative overflow-hidden surface-deep">
+        <div className="relative mx-auto max-w-5xl px-6 py-28 text-center md:py-36">
+          <Reveal>
+            <p className="kicker kicker-center justify-center !text-[#f6b8a8]">Join us</p>
+            <h2 className="mt-6 font-serif text-5xl font-light leading-[1.02] text-white text-balance md:text-7xl">
+              Ready to rise <span className="italic">together</span>?
             </h2>
-            <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              Experience the transformative power of our community through these inspiring video stories of women supporting women.
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/75">
+              Join a global sisterhood of women leaders, changemakers and philanthropists. Bring your expertise, your
+              curiosity, or simply your conviction that this can be different.
             </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <video 
-                className="w-full h-80 object-cover" 
-                controls 
-                poster="/assets/downloaded/giving-circles.jpg"
-              >
-                <source src={"/assets/home.mp4"} type="video/mp4" />
-              </video>
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                <h3 className="text-white font-semibold text-xl mb-2">Empowering Rural Women</h3>
-                <p className="text-white/90">How microfinance changed entire communities across Africa</p>
-              </div>
-            </div>
-            
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <video 
-                className="w-full h-80 object-cover" 
-                controls 
-                poster="/assets/downloaded/women-supporting.jpg"
-              >
-                <source src={"/assets/home.mp4"} type="video/mp4" />
-              </video>
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                <h3 className="text-white font-semibold text-xl mb-2">Leadership Summit 2024</h3>
-                <p className="text-white/90">Highlights from our annual gathering of changemakers</p>
-              </div>
-            </div>
-            
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl animate-on-scroll hover:scale-105 transition-all duration-500 group">
-              <video 
-                className="w-full h-80 object-cover" 
-                controls 
-                poster="/assets/downloaded/women-networking.jpg"
-              >
-                <source src={"/assets/home.mp4"} type="video/mp4" />
-              </video>
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                <h3 className="text-white font-semibold text-xl mb-2">Mentorship in Action</h3>
-                <p className="text-white/90">See how our mentorship program transforms lives</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-40 overflow-hidden">
-        {/* Background Video */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src={"/assets/home.mp4"} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-coral-500/80 via-primary/70 to-coral-600/80" />
-          <div className="absolute inset-0 bg-black/20" />
-        </div>
-        
-        {/* Floating Elements */}
-        <div className="absolute inset-0 z-5">
-          <div className="animate-float-slow absolute top-20 right-20 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-          <div className="animate-float-medium absolute bottom-32 left-16 w-32 h-32 bg-coral-300/20 rounded-full blur-xl"></div>
-          <div className="animate-float-fast absolute top-1/2 right-1/3 w-24 h-24 bg-white/5 rounded-full blur-lg"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <div className="animate-on-scroll">
-            <h2 className="text-6xl md:text-7xl font-serif font-light mb-8 text-white leading-tight">
-              Ready to Rise Together?
-            </h2>
-            <p className="text-2xl mb-12 text-white/95 max-w-4xl mx-auto leading-relaxed">
-              Join our global sisterhood of women leaders, changemakers, and philanthropists. Together, we can create lasting change for women and girls everywhere.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="mt-11 flex flex-col justify-center gap-4 sm:flex-row">
               <Link href="/get-involved">
-                <Button 
-                  size="lg" 
-                  className="bg-white text-primary hover:bg-white/90 px-10 py-6 text-xl font-semibold hover:scale-105 transition-all duration-300 shadow-2xl" 
-                  data-testid="button-cta-get-involved"
-                >
-                  Join Our Movement
-                </Button>
+                <span className="btn-glow inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#e8593f] px-10 text-base font-semibold text-white shadow-[0_20px_50px_-18px_rgba(232,89,63,.9)] transition-transform hover:-translate-y-0.5">
+                  Join our movement <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
               <Link href="/about">
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="bg-white/10 backdrop-blur-md border-white/40 text-white hover:bg-white/20 px-10 py-6 text-xl font-semibold hover:scale-105 transition-all duration-300"
-                >
-                  Learn Our Story
-                </Button>
+                <span className="inline-flex h-14 items-center justify-center rounded-full border border-white/30 bg-white/5 px-10 text-base font-medium text-white backdrop-blur transition-colors hover:bg-white/15">
+                  Learn our story
+                </span>
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

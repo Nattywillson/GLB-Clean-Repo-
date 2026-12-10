@@ -1,164 +1,186 @@
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { useState } from "react";
+import { Facebook, Twitter, Instagram, Linkedin, ArrowRight, Check, Loader2 } from "lucide-react";
+import { submitForm } from "@/lib/forms";
+
+const columns = [
+  {
+    title: "About",
+    links: [
+      { label: "Our Mission", href: "/about" },
+      { label: "Leadership Team", href: "/about" },
+      { label: "Impact Reports", href: "/impact" },
+      { label: "Careers", href: "/careers" },
+    ],
+  },
+  {
+    title: "Programs",
+    links: [
+      { label: "Giving Circles", href: "/programs" },
+      { label: "Mentorship", href: "/programs" },
+      { label: "Advocacy", href: "/programs" },
+      { label: "Grants & Investments", href: "/programs" },
+    ],
+  },
+  {
+    title: "Get Involved",
+    links: [
+      { label: "Volunteer", href: "/careers?filter=Volunteer" },
+      { label: "Become a Mentor", href: "/get-involved" },
+      { label: "Events", href: "/events" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
+
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/globalwomenrising", Icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/globalwomenrising", Icon: Instagram },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/globalwomenrising", Icon: Linkedin },
+  { label: "X", href: "https://twitter.com/globalwomenrising", Icon: Twitter },
+];
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [note, setNote] = useState("");
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Newsletter subscription:", email);
-    setEmail("");
+    if (state === "sending") return;
+    setState("sending");
+    const result = await submitForm("newsletter", { email });
+    if (result.ok) {
+      setState("done");
+      setEmail("");
+      setNote(result.message);
+    } else {
+      setState("error");
+      setNote(result.message);
+    }
   };
 
   return (
-    <footer className="bg-foreground text-background">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div>
-            <h3 className="text-lg font-serif font-medium mb-4">About</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-mission">
-                    Our Mission
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/about">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-team">
-                    Leadership Team
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/impact">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-impact">
-                    Annual Reports
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="relative overflow-hidden surface-deep">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#e8593f]/20 blur-3xl" />
+        <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#17687c]/40 blur-3xl" />
+      </div>
 
+      <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-20">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <h3 className="text-lg font-serif font-medium mb-4">Programs</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/programs">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-giving">
-                    Giving Circles
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-mentorship">
-                    Mentorship
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-advocacy">
-                    Advocacy
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-grants">
-                    Grants & Investments
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <Link href="/" className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10 ring-1 ring-white/20">
+                <img src="/assets/glb-logo.png" alt="" className="h-7 w-7 object-contain" />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-xl font-medium text-white">Global Women Rising</span>
+                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.32em] text-white/50">
+                  Together we rise
+                </span>
+              </span>
+            </Link>
 
-          <div>
-            <h3 className="text-lg font-serif font-medium mb-4">Get Involved</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/careers?filter=Volunteer">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-volunteer">
-                    Volunteer
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/get-involved">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-mentor">
-                    Become a Mentor
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/events">
-                  <span className="text-sm text-background/80 hover:text-background transition-colors" data-testid="link-footer-events">
-                    Events
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-serif font-medium mb-4">Stay Connected</h3>
-            <p className="text-sm text-background/80 mb-4">
-              Subscribe to our newsletter for updates and stories.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
+              An international community of women leaders, changemakers and philanthropists accelerating gender
+              equality through collective giving, mentorship and advocacy.
             </p>
-            <form onSubmit={handleSubscribe} className="space-y-2">
-              <Input
-                type="email"
-                placeholder="Your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="bg-background/10 border-background/20 text-background placeholder:text-background/50"
-                data-testid="input-newsletter-email"
-              />
-              <Button type="submit" variant="secondary" className="w-full" data-testid="button-newsletter-subscribe">
-                Subscribe
-              </Button>
-            </form>
+
+            <div className="mt-7 flex gap-2.5">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:text-white"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
+
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h3 className="font-serif text-lg font-medium text-white">{column.title}</h3>
+              <ul className="mt-5 space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href}>
+                      <span className="group inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white">
+                        <span className="h-px w-0 bg-[#f6b8a8] transition-all duration-300 group-hover:w-4" />
+                        {link.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="border-t border-background/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex gap-4">
-            <a href="https://www.facebook.com/globalwomenrising" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background" data-testid="link-social-facebook">
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background" data-testid="link-social-twitter">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background" data-testid="link-social-instagram">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background" data-testid="link-social-linkedin">
-              <Linkedin className="w-5 h-5" />
-            </a>
+        <div className="mt-16 grid gap-8 rounded-2xl border border-white/12 bg-white/[.06] p-7 backdrop-blur-md md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h3 className="font-serif text-2xl font-light text-white">Stories worth rising for</h3>
+            <p className="mt-2 text-sm text-white/60">
+              One thoughtful email a month: member stories, program updates, and ways to take part.
+            </p>
           </div>
+          <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row md:w-[26rem]">
+            <label className="sr-only" htmlFor="newsletter-email">
+              Email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (state !== "sending") setState("idle");
+              }}
+              placeholder="you@example.org"
+              className="h-12 flex-1 rounded-full border border-white/20 bg-white/10 px-5 text-sm text-white placeholder:text-white/40 focus:border-white/50 focus:outline-none"
+              data-testid="input-newsletter-email"
+            />
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e8593f] px-6 text-sm font-semibold text-white transition-all hover:bg-[#d94e35] disabled:opacity-70"
+              data-testid="button-newsletter-subscribe"
+            >
+              {state === "sending" ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : state === "done" ? (
+                <Check className="h-4 w-4" />
+              ) : (
+                <ArrowRight className="h-4 w-4" />
+              )}
+              {state === "done" ? "Subscribed" : "Subscribe"}
+            </button>
+          </form>
+          {note && state !== "idle" ? (
+            <p className={`text-xs md:col-span-2 ${state === "error" ? "text-[#f6b8a8]" : "text-white/55"}`}>{note}</p>
+          ) : null}
+        </div>
 
-          <div className="flex flex-wrap gap-4 text-sm text-background/80">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-white/45 md:flex-row">
+          <p>© {new Date().getFullYear()} Global Women Rising. All rights reserved.</p>
+          <div className="flex items-center gap-5">
             <Link href="/contact">
-              <span className="hover:text-background transition-colors" data-testid="link-footer-contact">Contact</span>
+              <span className="transition-colors hover:text-white/80" data-testid="link-footer-contact">Contact</span>
             </Link>
-            <span>•</span>
             <Link href="/privacy">
-              <span className="hover:text-background transition-colors" data-testid="link-footer-privacy">Privacy Policy</span>
+              <span className="transition-colors hover:text-white/80" data-testid="link-footer-privacy">Privacy</span>
             </Link>
-            <span>•</span>
             <Link href="/terms">
-              <span className="hover:text-background transition-colors" data-testid="link-footer-terms">Terms of Use</span>
+              <span className="transition-colors hover:text-white/80" data-testid="link-footer-terms">Terms</span>
             </Link>
           </div>
-
-          <p className="text-sm text-background/60">
-            © 2025 Global Women Rising. All rights reserved.
-          </p>
+          <p className="text-white/35">Registered 501(c)(3) nonprofit</p>
         </div>
       </div>
     </footer>

@@ -1,29 +1,64 @@
-/* Enhanced UX Styles */
+/* ============================================================
+   Interaction layer: progress, floating actions, legacy reveals
+   ============================================================ */
 
-/* Custom Cursor */
-.custom-cursor {
+/* Scroll progress */
+.progress-bar {
   position: fixed;
-  width: 20px;
-  height: 20px;
-  background: rgba(255, 107, 107, 0.8);
-  border-radius: 50%;
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e8593f, #f2a08c 45%, #17687c);
+  box-shadow: 0 0 18px rgba(232, 89, 63, .55);
   z-index: 9999;
-  transition: all 0.3s ease;
-  mix-blend-mode: difference;
+  transition: width .15s linear;
+  pointer-events: none;
 }
 
-.custom-cursor.hover {
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 107, 107, 0.6);
+/* Floating action button */
+.fab {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(140deg, rgba(232, 89, 63, .95), rgba(198, 63, 40, .95));
+  border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -16px rgba(232, 89, 63, .75);
+  cursor: pointer;
+  z-index: 60;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, opacity .35s ease;
 }
 
-/* Smooth Scroll Animations */
+.fab:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 24px 50px -18px rgba(232, 89, 63, .85);
+}
+
+.fab:active { transform: scale(.97); }
+
+.fab--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+@media (max-width: 640px) {
+  .fab { bottom: 18px; right: 18px; width: 48px; height: 48px; }
+}
+
+/* Legacy scroll-reveal classes still used by a few components */
 .fade-in-up {
   opacity: 0;
   transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
 }
 
 .fade-in-up.animate {
@@ -31,81 +66,37 @@
   transform: translateY(0);
 }
 
-/* Glass Morphism */
-.glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-/* Hover Animations */
+/* Gentle lift used on cards */
 .hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1);
 }
 
 .hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(11, 51, 63, .4);
 }
 
-/* Button Ripple Effect */
+/* Ripple sheen for primary buttons */
 .ripple-button {
   position: relative;
   overflow: hidden;
 }
 
 .ripple-button::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, .28);
   transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
+  transition: width .7s ease, height .7s ease;
+  pointer-events: none;
 }
 
 .ripple-button:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-/* Progress Indicator */
-.progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #ff6b6b, #ff9a9e);
-  z-index: 9999;
-  transition: width 0.3s ease;
-}
-
-/* Floating Action Button */
-.fab {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
-  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 1000;
-}
-
-.fab:hover {
-  transform: scale(1.1);
-  box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+  width: 340px;
+  height: 340px;
 }

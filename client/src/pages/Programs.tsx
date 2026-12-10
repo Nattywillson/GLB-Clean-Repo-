@@ -1,142 +1,177 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Footer from "@/components/Footer";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
+﻿import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Heart, Users, Megaphone, DollarSign } from "lucide-react";
-const heroImage = '/josefina.png';
-const givingImage = '/assets/glb-logo.png';
-const mentorshipImage = '/assets/josefina.png';
-const advocacyImage = '/assets/glb-logo.png';
+import { Heart, Users, Megaphone, DollarSign, ArrowRight, Check } from "lucide-react";
+
+const programs = [
+  {
+    icon: Heart,
+    title: "Giving Circles",
+    kicker: "Give together",
+    description:
+      "Groups of women pool resources to fund high-impact initiatives. Each circle focuses on specific causes or regions, so members learn together, make collective decisions, and amplify what any one of them could give alone.",
+    image: "/assets/downloaded/giving-circles.jpg",
+    features: [
+      "Collaborative decision-making on grants",
+      "Due diligence and impact measurement support",
+      "Site visits and learning sessions",
+      "Peer network of philanthropists",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Mentorship & Leadership",
+    kicker: "Grow together",
+    description:
+      "One-to-one mentorship, leadership training, and board readiness for women stepping into bigger rooms. Matches are made by people who know both sides, not by an algorithm.",
+    image: "/assets/downloaded/mentorship-action.jpg",
+    features: [
+      "Carefully matched one-to-one mentorship",
+      "Leadership workshops and peer cohorts",
+      "Board readiness and sponsorship",
+      "Executive coaching for senior leaders",
+    ],
+  },
+  {
+    icon: Megaphone,
+    title: "Advocacy Campaigns",
+    kicker: "Speak together",
+    description:
+      "Coordinated campaigns that change policy, not just headlines. We bring research, coalitions and the patience to stay in the room until enforcement is written in.",
+    image: "/assets/downloaded/advocacy-workshop.jpg",
+    features: [
+      "Policy research and wage-gap analysis",
+      "Campaign strategy and coalition building",
+      "Media training and thought leadership",
+      "Partnerships with local organizations",
+    ],
+  },
+  {
+    icon: DollarSign,
+    title: "Grants & Impact Investments",
+    kicker: "Fund what works",
+    description:
+      "Multi-year grants and impact investments in organizations with measurable outcomes for women's economic empowerment, education, health and leadership.",
+    image: "/assets/downloaded/leadership-summit.jpg",
+    features: [
+      "Rigorous, participatory selection",
+      "Multi-year funding commitments",
+      "Capacity building and technical support",
+      "Impact tracking and public reporting",
+    ],
+  },
+];
+
+const steps = [
+  { title: "Tell us what moves you", text: "A short conversation about the causes, regions and skills you care about." },
+  { title: "Meet the community", text: "Join a circle, a cohort, or a campaign â€” whichever fits your life right now." },
+  { title: "Do the work, together", text: "Decide on grants, mentor a leader, or take a policy ask to your representatives." },
+  { title: "See what changed", text: "Every program reports back in plain language, twice a year." },
+];
 
 export default function Programs() {
-  const programs = [
-    {
-      icon: Heart,
-      title: "Giving Circles",
-      description: "Our giving circles bring together groups of women who pool their resources to fund high-impact initiatives. Each circle focuses on specific causes or regions, enabling members to learn together, make collective decisions, and amplify their philanthropic impact.",
-      image: givingImage,
-      features: [
-        "Collaborative decision-making on grant allocations",
-        "Due diligence support and impact measurement",
-        "Networking with like-minded philanthropists",
-        "Educational opportunities and site visits"
-      ]
-    },
-    {
-      icon: Users,
-      title: "Mentorship & Leadership Development",
-      description: "Connect with experienced leaders for one-on-one mentorship, participate in leadership training programs, and access resources designed to help you grow as a leader and changemaker.",
-      image: mentorshipImage,
-      features: [
-        "One-on-one mentorship matching",
-        "Leadership workshops and seminars",
-        "Peer learning circles and cohort programs",
-        "Executive coaching opportunities"
-      ]
-    },
-    {
-      icon: Megaphone,
-      title: "Advocacy Campaigns",
-      description: "Join coordinated advocacy efforts to influence policy, change social norms, and advance women's rights. From local initiatives to global campaigns, your voice contributes to systemic change.",
-      image: advocacyImage,
-      features: [
-        "Policy research and analysis",
-        "Campaign strategy and coordination",
-        "Media training and thought leadership",
-        "Coalition building with partner organizations"
-      ]
-    },
-    {
-      icon: DollarSign,
-      title: "Grants & Impact Investments",
-      description: "We provide grants and impact investments to organizations and initiatives that demonstrate measurable outcomes in advancing women's economic empowerment, education, health, and leadership.",
-      image: givingImage,
-      features: [
-        "Rigorous grantee selection process",
-        "Multi-year funding commitments",
-        "Capacity building and technical assistance",
-        "Impact tracking and evaluation"
-      ]
-    }
-  ];
-
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      
-      <Hero
-        image={heroImage}
-        video="/assets/programs.mp4"
-        title="Our Programs"
-        subtitle="Strategic initiatives designed to mobilize resources, expertise, and influence to create lasting change for women and girls worldwide."
-        showCTA={false}
-      />
+    <PageShell
+      title="Our Programs"
+      description="Giving circles, mentorship, advocacy and grants â€” the four ways Global Women Rising mobilizes resources and influence for women and girls."
+      hero={{
+        image: "/assets/hero-image.png",
+        video: "/assets/programs.mp4",
+        kicker: "What we do",
+        title: "Our programs",
+        subtitle:
+          "Strategic initiatives designed to mobilize resources, expertise and influence for lasting change â€” each one built to compound the others.",
+        showCTA: false,
+      }}
+    >
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl space-y-24 px-6 md:space-y-32">
+          {programs.map((program, index) => {
+            const reversed = index % 2 === 1;
+            return (
+              <div
+                key={program.title}
+                className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${reversed ? "lg:[&>*:first-child]:order-2" : ""}`}
+              >
+                <Reveal direction={reversed ? "right" : "left"} className="relative">
+                  <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(11,51,63,.5)]">
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      loading="lazy"
+                      className="h-[24rem] w-full object-cover md:h-[30rem]"
+                    />
+                  </div>
+                  <div className="glass-strong absolute -bottom-6 left-6 rounded-2xl px-5 py-4">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[#e8593f]/12 text-[#c6452c]">
+                      <program.icon className="h-5 w-5" />
+                    </span>
+                  </div>
+                </Reveal>
 
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6 space-y-20">
-          {programs.map((program, index) => (
-            <div
-              key={program.title}
-              className={`flex flex-col ${
-                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-              } gap-12 items-center`}
-              data-testid={`section-program-${program.title.toLowerCase().replace(/\s+/g, '-')}`}
-            >
-              <div className="lg:w-1/2">
-                <img
-                  src={program.image}
-                  alt={program.title}
-                  className="rounded-md w-full h-auto object-cover"
-                />
+                <Reveal delay={100} direction={reversed ? "left" : "right"}>
+                  <p className="kicker">{program.kicker}</p>
+                  <h2 className="mt-5 font-serif text-4xl font-light leading-tight md:text-[2.9rem]">
+                    {program.title}
+                  </h2>
+                  <p className="lede mt-5">{program.description}</p>
+                  <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                    {program.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-foreground/80">
+                        <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
+                          <Check className="h-3 w-3" />
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/get-involved">
+                    <Button className="mt-9 h-12 rounded-full bg-primary px-7 text-sm font-semibold hover:bg-primary/90">
+                      Learn how to participate <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </Reveal>
               </div>
-              <div className="lg:w-1/2">
-                <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
-                  <program.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h2 className="text-3xl md:text-4xl font-serif font-normal mb-4">
-                  {program.title}
-                </h2>
-                <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                  {program.description}
-                </p>
-                <ul className="space-y-3 mb-8">
-                  {program.features.map((feature) => (
-                    <li key={feature} className="flex gap-3">
-                      <span className="text-primary font-bold">✓</span>
-                      <span className="text-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/get-involved">
-                  <Button data-testid={`button-learn-more-${program.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                    Learn How to Participate
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6">
-            Join a Program
-          </h2>
-          <p className="text-lg mb-8 opacity-95">
-            Whether you want to give, mentor, advocate, or lead, there's a place for you in our community.
+      {/* How it works */}
+      <section className="surface-soft py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            kicker="Getting started"
+            title="Four steps, no pressure"
+            lede="Most members start with one conversation and one commitment. You do not need to be a philanthropist to join â€” you need to care about the outcome."
+          />
+          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <Reveal key={step.title} delay={index * 100} className="glass rounded-3xl p-7">
+                <span className="font-serif text-4xl font-light text-[#e8593f]/50">0{index + 1}</span>
+                <h3 className="mt-4 font-serif text-xl font-normal">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-deep relative overflow-hidden py-24">
+        <div className="relative mx-auto max-w-4xl px-6 text-center">
+          <h2 className="font-serif text-4xl font-light text-white md:text-5xl">Join a program</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">
+            Whether you want to give, mentor, advocate or lead, there is a place for you in this community.
           </p>
           <Link href="/get-involved">
-            <Button size="lg" variant="secondary" data-testid="button-cta-join-program">
-              Get Started Today
-            </Button>
+            <span className="btn-glow mt-9 inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#e8593f] px-9 py-4 text-sm font-semibold text-white">
+              Get started <ArrowRight className="h-4 w-4" />
+            </span>
           </Link>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
