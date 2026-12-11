@@ -164,6 +164,25 @@ const jobs: Job[] = [
 
 const departments = ["All", ...Array.from(new Set(jobs.map((job) => job.department)))];
 
+const HR_EMAIL = "hr@globalwomenrising.org";
+
+/** Pre-filled mailto so the applicant's own mail app carries the details. */
+function buildMailto(job: Job, form: { name: string; email: string; phone: string; message: string }) {
+  const subject = `Job Application – ${job.title} – ${form.name}`;
+  const body = [
+    `Full name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Phone: ${form.phone}`,
+    `Position: ${job.title}`,
+    `Department: ${job.department} · ${job.type} · ${job.location}`,
+    "",
+    "Why this role:",
+    form.message,
+  ].join("\n");
+
+  return `mailto:${HR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const PERSONAL_DOMAINS = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "zoho.com", "mail.com", "yandex.com"];
 const SCHOOL_HINTS = [".edu", ".k12", ".ac.", ".university", ".college", ".school", "student.", "alumni."];
 
@@ -183,6 +202,7 @@ export default function Careers() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [note, setNote] = useState("");
+  const [mailto, setMailto] = useState("");
 
   const filtered = useMemo(
     () => (department === "All" ? jobs : jobs.filter((job) => job.department === department)),
@@ -194,6 +214,7 @@ export default function Careers() {
     setForm({ name: "", email: "", phone: "", message: "" });
     setState("idle");
     setNote("");
+    setMailto("");
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -206,10 +227,20 @@ export default function Careers() {
       return;
     }
 
+    // Open the applicant's mail app with everything filled in. Doing this
+    // synchronously keeps it inside the click gesture, so browsers allow it.
+    const link = buildMailto(activeJob, form);
+    setMailto(link);
+    window.location.href = link;
+
     setState("sending");
     const result = await submitForm("job-application", { ...form, role: activeJob.title });
-    setNote(result.message);
-    setState(result.ok ? "sent" : "error");
+    setNote(
+      result.ok
+        ? result.message
+        : "We couldn't log this in our system, but your email will still reach the team.",
+    );
+    setState("sent");
   };
 
   return (
@@ -328,8 +359,21 @@ export default function Careers() {
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
                 <Check className="h-6 w-6" />
               </span>
-              <p className="mt-4 font-serif text-xl">Application received</p>
-              <p className="mt-2 text-sm text-muted-foreground">{note}</p>
+              <p className="mt-4 font-serif text-xl">Your email is ready to send</p>
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                We opened your mail app with your details filled in for{" "}
+                <span className="font-medium text-foreground">{HR_EMAIL}</span>. Just press send. If it didn't open,
+                use the button below.
+              </p>
+              {mailto ? (
+                <a
+                  href={mailto}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e8593f] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+                >
+                  Open email again <ArrowRight className="h-4 w-4" />
+                </a>
+              ) : null}
+              <p className="mt-4 text-[11px] text-muted-foreground">{note}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -396,7 +440,7 @@ export default function Careers() {
                 disabled={state === "sending"}
                 className="h-11 w-full rounded-full bg-[#e8593f] text-sm font-semibold text-white hover:bg-[#d94e35]"
               >
-                {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit application"}
+                {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Continue to email"}
               </Button>
 
               {note && state === "error" ? (
