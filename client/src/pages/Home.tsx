@@ -1,4 +1,4 @@
-﻿import Navigation from "@/components/Navigation";
+import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import ImpactMetrics from "@/components/ImpactMetrics";
 import ProgramCard from "@/components/ProgramCard";
@@ -35,7 +35,7 @@ const programs = [
     icon: Users,
     title: "Mentorship & Leadership",
     description:
-      "One-to-one mentorship, peer cohorts, and board readiness for women stepping into bigger rooms â€” with people who have been in them.",
+      "One-to-one mentorship, peer cohorts, and board readiness for women stepping into bigger rooms — with people who have been in them.",
     link: "/programs",
     image: "/assets/downloaded/mentorship-action.jpg",
   },
@@ -87,7 +87,7 @@ const gallery = [
 
 export default function Home() {
   usePageMeta({
-    title: "Global Women Rising â€” Empowering Women to Rise, Lead, and Thrive",
+    title: "Global Women Rising — Empowering Women to Rise, Lead, and Thrive",
     description:
       "An international community of women leaders, changemakers and philanthropists accelerating gender equality through collective giving, mentorship and advocacy.",
     path: "/",
@@ -150,7 +150,7 @@ export default function Home() {
                 </h2>
                 <p className="lede mt-6">
                   We direct resources, expertise and influence toward the women and girls building change in their own
-                  communities. Not charity â€” partnership, with the patience to see it through.
+                  communities. Not charity — partnership, with the patience to see it through.
                 </p>
               </Reveal>
 
@@ -243,7 +243,7 @@ export default function Home() {
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
                   Every day, women in this community break barriers, open doors and lift each other up. The change is
-                  rarely dramatic â€” it is a loan approved, a promotion offered, a law enforced.
+                  rarely dramatic — it is a loan approved, a promotion offered, a law enforced.
                 </p>
               </Reveal>
 
@@ -270,8 +270,8 @@ export default function Home() {
             <Reveal direction="right" className="glass-dark rounded-[2rem] p-8 md:p-10">
               <Quote className="h-9 w-9 text-[#f6b8a8]/70" />
               <blockquote className="mt-6 font-serif text-2xl font-light leading-snug text-white/95 md:text-[1.9rem]">
-                â€œThe grant didn't just fund our program â€” it validated our approach and brought three more funders to
-                the table.â€
+                “The grant didn't just fund our program — it validated our approach and brought three more funders to
+                the table.”
               </blockquote>
               <div className="mt-8 flex items-center gap-4">
                 <img
@@ -298,7 +298,7 @@ export default function Home() {
               align="left"
               kicker="The community"
               title="Women leading change"
-              lede="A movement looks like a room full of people who did not have to be there for each other â€” and chose to be anyway."
+              lede="A movement looks like a room full of people who did not have to be there for each other — and chose to be anyway."
               className="!mx-0"
             />
           </div>

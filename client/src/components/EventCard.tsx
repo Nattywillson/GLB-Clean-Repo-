@@ -12,7 +12,10 @@ interface EventCardProps {
 }
 
 function badge(date: string, startsAt?: string) {
-  const parsed = new Date(startsAt ?? date);
+  const value = startsAt ?? date;
+  // A bare YYYY-MM-DD is parsed as UTC midnight, which can show the previous
+  // day in western timezones. Parse it as a local date instead.
+  const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value);
   if (Number.isNaN(parsed.getTime())) return { month: "TBA", day: "" };
   return {
     month: parsed.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
@@ -32,7 +35,7 @@ export default function EventCard({ title, date, location, description, image, s
             alt={title}
             loading="lazy"
             decoding="async"
-            className="img-zoom h-full w-full object-cover"
+            className="img-zoom absolute inset-0 h-full w-full object-cover"
           />
         ) : (
           <div className="h-full w-full bg-gradient-to-br from-[#0b3d4b] to-[#17687c]" />

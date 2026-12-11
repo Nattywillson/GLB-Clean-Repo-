@@ -1,4 +1,4 @@
-﻿export interface Story {
+export interface Story {
   slug: string;
   title: string;
   excerpt: string;
@@ -29,7 +29,7 @@ export const stories: Story[] = [
       "When the Kibera giving circle first met, the plan was modest: fund ten microloans of $400 each. Eighteen months later, those ten loans have grown into a village-wide network of forty-one women-owned businesses, a shared savings fund, and the first cooperative shop in the district.",
       "The model is simple and stubbornly effective. Members pool resources, review proposals together, and commit to multi-year support instead of one-off grants. That continuity is what lets a woman move from a market stall to a storefront without taking on debt at 30 percent interest.",
       "What surprised our members most was the multiplier. Each loan carries an informal condition: train one other woman in the trade. That single habit turned ten businesses into a teaching economy, and it is now written into every giving circle we launch.",
-      "The next phase is deliberately unglamorous â€” bookkeeping, inventory, and access to mobile banking. It is also the phase that decides whether a business survives its third year. Our members are funding it, one cohort at a time.",
+      "The next phase is deliberately unglamorous — bookkeeping, inventory, and access to mobile banking. It is also the phase that decides whether a business survives its third year. Our members are funding it, one cohort at a time.",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const stories: Story[] = [
     body: [
       "This year's cohort is our most geographically diverse yet: 240 mentees across 31 countries, paired with 190 mentors from the private, public and nonprofit sectors.",
       "The matching process is intentionally slow. Rather than an algorithm, each pair is proposed by a regional lead who knows both people, then confirmed in a short conversation about expectations, availability, and the kind of leader the mentee wants to become.",
-      "Eighty-four percent of this year's mentees are the first in their families to hold a management role. That fact shapes the curriculum: alongside negotiation and board readiness, the program spends real time on sponsorship â€” who speaks your name in the room you are not in.",
+      "Eighty-four percent of this year's mentees are the first in their families to hold a management role. That fact shapes the curriculum: alongside negotiation and board readiness, the program spends real time on sponsorship — who speaks your name in the room you are not in.",
       "Applications for the 2027 cohort open in September. Members in good standing are eligible for priority matching.",
     ],
   },
@@ -79,7 +79,7 @@ export const stories: Story[] = [
     body: [
       "Amina arrived in Toronto at nineteen with two suitcases and a plan she had written on the back of a university brochure: study, work, build something that outlasts her.",
       "The gap between the plan and the reality was language, then credentials, then the quiet network that decides who gets the first interview. A mentor through our program translated that network into introductions, and the introductions into a first contract.",
-      "Seven years later she runs a fifteen-person software company building scheduling tools for community clinics. She now mentors two women each year, and she hires the way she was hired: on evidence of work, not on the polish of a rÃ©sumÃ©.",
+      "Seven years later she runs a fifteen-person software company building scheduling tools for community clinics. She now mentors two women each year, and she hires the way she was hired: on evidence of work, not on the polish of a résumé.",
       "Her advice to new members is practical. 'Bring the specific problem you are stuck on. Mentors can help with a specific problem. They cannot help with a feeling.'",
     ],
   },
@@ -97,7 +97,7 @@ export const stories: Story[] = [
       "Five thousand scholarships is a headline. The more useful number is 92 percent: the share of our scholars who complete secondary school, against a regional average closer to 60.",
       "The difference is not tuition alone. Our grants cover transport, uniforms, exam fees and a small stipend, because the most common reason a girl leaves school is not the fee. It is the hundred small costs around it.",
       "We also fund the school, not only the student: teacher training, sanitation, and a counselor for every 200 girls. Scholarships that ignore the institution around them tend to produce one graduating class and then nothing.",
-      "The program is now in its ninth year, and its first cohort is entering the workforce. We are tracking them â€” not to prove the point, but to learn what support still matters at twenty-five.",
+      "The program is now in its ninth year, and its first cohort is entering the workforce. We are tracking them — not to prove the point, but to learn what support still matters at twenty-five.",
     ],
   },
   {
@@ -128,7 +128,7 @@ export const stories: Story[] = [
     author: "Editorial team",
     readTime: "4 min read",
     body: [
-      "The pipeline metaphor has always been slightly wrong. Women do not leak out of STEM in a steady trickle; they leave at two specific moments â€” the first promotion, and the first child.",
+      "The pipeline metaphor has always been slightly wrong. Women do not leak out of STEM in a steady trickle; they leave at two specific moments — the first promotion, and the first child.",
       "Our response targets those moments directly: a sponsorship program for the first promotion, and flexible research grants that cover childcare for the second.",
       "Of the 320 women in the current cohort, 78 percent have been promoted or moved into a lead investigator role within two years. That is the number we care about.",
     ],

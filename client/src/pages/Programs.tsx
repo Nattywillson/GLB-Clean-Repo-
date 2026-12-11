@@ -1,4 +1,4 @@
-﻿import PageShell from "@/components/PageShell";
+import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -66,7 +66,7 @@ const programs = [
 
 const steps = [
   { title: "Tell us what moves you", text: "A short conversation about the causes, regions and skills you care about." },
-  { title: "Meet the community", text: "Join a circle, a cohort, or a campaign â€” whichever fits your life right now." },
+  { title: "Meet the community", text: "Join a circle, a cohort, or a campaign — whichever fits your life right now." },
   { title: "Do the work, together", text: "Decide on grants, mentor a leader, or take a policy ask to your representatives." },
   { title: "See what changed", text: "Every program reports back in plain language, twice a year." },
 ];
@@ -75,14 +75,14 @@ export default function Programs() {
   return (
     <PageShell
       title="Our Programs"
-      description="Giving circles, mentorship, advocacy and grants â€” the four ways Global Women Rising mobilizes resources and influence for women and girls."
+      description="Giving circles, mentorship, advocacy and grants — the four ways Global Women Rising mobilizes resources and influence for women and girls."
       hero={{
         image: "/assets/hero-image.png",
         video: "/assets/programs.mp4",
         kicker: "What we do",
         title: "Our programs",
         subtitle:
-          "Strategic initiatives designed to mobilize resources, expertise and influence for lasting change â€” each one built to compound the others.",
+          "Strategic initiatives designed to mobilize resources, expertise and influence for lasting change — each one built to compound the others.",
         showCTA: false,
       }}
     >
@@ -145,7 +145,7 @@ export default function Programs() {
           <SectionHeading
             kicker="Getting started"
             title="Four steps, no pressure"
-            lede="Most members start with one conversation and one commitment. You do not need to be a philanthropist to join â€” you need to care about the outcome."
+            lede="Most members start with one conversation and one commitment. You do not need to be a philanthropist to join — you need to care about the outcome."
           />
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (

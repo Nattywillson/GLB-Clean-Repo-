@@ -1,4 +1,4 @@
-﻿export interface EventItem {
+export interface EventItem {
   title: string;
   /** Human-readable range shown in the card */
   date: string;
@@ -13,7 +13,7 @@
 export const events: EventItem[] = [
   {
     title: "Leadership Summit 2027",
-    date: "March 12â€“14, 2027",
+    date: "March 12–14, 2027",
     startsAt: "2027-03-12",
     location: "Nairobi, Kenya",
     format: "Hybrid",
@@ -63,7 +63,7 @@ export const events: EventItem[] = [
   },
   {
     title: "Advocacy Bootcamp: Policy Change Strategies",
-    date: "June 9â€“10, 2027",
+    date: "June 9–10, 2027",
     startsAt: "2027-06-09",
     location: "Washington, D.C., USA",
     format: "In person",
@@ -93,7 +93,7 @@ export const events: EventItem[] = [
   },
   {
     title: "Women's Economic Empowerment Conference",
-    date: "October 15â€“16, 2026",
+    date: "October 15–16, 2026",
     startsAt: "2026-10-15",
     location: "Nairobi, Kenya",
     format: "In person",
@@ -108,7 +108,7 @@ export const events: EventItem[] = [
     location: "Toronto, Canada",
     format: "In person",
     description:
-      "Celebrating the 2026 cohort: 300 mentorâ€“mentee pairs, success story presentations, and the launch of the alumni network.",
+      "Celebrating the 2026 cohort: 300 mentor–mentee pairs, success story presentations, and the launch of the alumni network.",
     image: "/assets/downloaded/mentorship-leadership.jpg",
   },
 ];

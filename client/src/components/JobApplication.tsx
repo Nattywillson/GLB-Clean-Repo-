@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './JobApplication.css';
 
@@ -90,7 +90,7 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
 
   // Generate mailto link
   const generateMailto = () => {
-    const subject = `Job Application â€“ ${selectedRole} â€“ ${formData.fullName}`;
+    const subject = `Job Application – ${selectedRole} – ${formData.fullName}`;
     const body = `Full Name: ${formData.fullName}
 Email: ${formData.email}
 Phone Number: ${formData.phone}
@@ -192,10 +192,10 @@ Message: ${formData.message}`;
                 whileTap="tap"
                 onClick={() => setSelectedRole(role)}
               >
-                <div className="job-application__role-icon">ðŸ’¼</div>
+                <div className="job-application__role-icon">💼</div>
                 <h3>{role}</h3>
                 <div className="job-application__role-check">
-                  {selectedRole === role && <span>âœ“</span>}
+                  {selectedRole === role && <span>✓</span>}
                 </div>
               </motion.div>
             ))}
@@ -238,7 +238,7 @@ Message: ${formData.message}`;
                   {errors.email && <span className="job-application__error">{errors.email}</span>}
                   {isStudentPosition(selectedRole) && (
                     <div className="job-application__email-notice">
-                      <p>âš ï¸ Educational emails (.edu, .k12, student emails) will be automatically rejected. Please use a personal email address.</p>
+                      <p>⚠️ Educational emails (.edu, .k12, student emails) will be automatically rejected. Please use a personal email address.</p>
                     </div>
                   )}
                 </div>
@@ -312,11 +312,11 @@ Message: ${formData.message}`;
                   className="job-application__modal-close"
                   onClick={() => setShowModal(false)}
                 >
-                  Ã—
+                  ×
                 </button>
                 
                 <div className="job-application__modal-content">
-                  <div className="job-application__modal-icon">ðŸ‘©â€ðŸ’¼</div>
+                  <div className="job-application__modal-icon">👩‍💼</div>
                   <h3>Thank You for Your Interest!</h3>
                   <p>Please email our HR team directly with your application details to continue the process.</p>
                   
