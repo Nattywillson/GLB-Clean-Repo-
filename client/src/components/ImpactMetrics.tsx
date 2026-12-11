@@ -1,4 +1,5 @@
-import { Card } from "@/components/ui/card";
+import CountUp from "@/components/CountUp";
+import Reveal from "@/components/Reveal";
 
 interface Metric {
   value: string;
@@ -7,26 +8,44 @@ interface Metric {
 
 interface ImpactMetricsProps {
   metrics: Metric[];
+  tone?: "light" | "dark";
 }
 
-export default function ImpactMetrics({ metrics }: ImpactMetricsProps) {
+export default function ImpactMetrics({ metrics, tone = "light" }: ImpactMetricsProps) {
+  const dark = tone === "dark";
+
   return (
-    <section className="py-16 bg-background">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <section className={`relative py-16 ${dark ? "surface-deep" : ""}`}>
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/60 bg-border/40 lg:grid-cols-4">
           {metrics.map((metric, index) => (
-            <Card
-              key={index}
-              className="p-8 text-center"
-              data-testid={`card-metric-${index}`}
+            <Reveal
+              key={metric.label}
+              delay={index * 90}
+              className={`group relative px-6 py-10 text-center transition-colors duration-500 ${
+                dark ? "bg-[#0b3d4b]" : "bg-card/80 backdrop-blur-sm hover:bg-card"
+              }`}
             >
-              <div className="text-4xl md:text-5xl font-bold text-chart-2 mb-2">
-                {metric.value}
+              <div
+                className={`font-serif text-4xl font-light leading-none md:text-[3.1rem] ${
+                  dark ? "text-white" : "text-primary"
+                }`}
+              >
+                <CountUp value={metric.value} />
               </div>
-              <div className="text-sm text-muted-foreground font-medium">
+              <div
+                className={`mx-auto mt-3 h-px w-8 transition-all duration-500 group-hover:w-14 ${
+                  dark ? "bg-[#f6b8a8]/60" : "bg-[#e8593f]/50"
+                }`}
+              />
+              <p
+                className={`mt-3 text-[11px] font-semibold uppercase tracking-[.2em] ${
+                  dark ? "text-white/60" : "text-muted-foreground"
+                }`}
+              >
                 {metric.label}
-              </div>
-            </Card>
+              </p>
+            </Reveal>
           ))}
         </div>
       </div>

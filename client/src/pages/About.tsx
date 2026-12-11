@@ -1,158 +1,189 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Footer from "@/components/Footer";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import { Download, Check } from "lucide-react";
 
+const leaders = [
+  {
+    name: "Dr. Natalie Willson",
+    title: "Board Chair",
+    image: "/assets/downloaded/natalie-willson.jpg",
+    bio: "25+ years in social impact investing; former CEO of a global technology fund.",
+  },
+  {
+    name: "Li Wei Chen",
+    title: "Executive Director",
+    image: "/assets/leader1.png",
+    bio: "Global development expert and long-standing advocate for women's economic rights.",
+  },
+  {
+    name: "Maria Rodriguez",
+    title: "Director of Programs",
+    image: "/assets/leader2.png",
+    bio: "Philanthropic strategist focused on participatory grantmaking and impact measurement.",
+  },
+  {
+    name: "Fatima Al-Rashid",
+    title: "Director of Advocacy",
+    image: "/assets/leader3.png",
+    bio: "International human rights lawyer and policy advisor on gender equality legislation.",
+  },
+  {
+    name: "Josefina Clark",
+    title: "Head of People",
+    image: "/assets/josefina.png",
+    bio: "Talent and culture leader who has built diverse teams across four continents.",
+  },
+];
+
+const values = [
+  { title: "Collective action", text: "Individual generosity is a start; coordinated generosity is a strategy." },
+  { title: "Local leadership", text: "The women closest to a problem are the closest to its solution." },
+  { title: "Patient capital", text: "Multi-year commitments, not one-off grants that end when the photo does." },
+  { title: "Honest evidence", text: "We publish what worked and, where we can, what did not." },
+];
 
 export default function About() {
-  const leaders = [
-    {
-      name: "Dr. Natalie Willson",
-      title: "Board Chair",
-      image: "/assets/downloaded/natalie-willson.jpg",
-      bio: "Former CEO with 25+ years in social impact investing"
-    },
-    {
-      name: "Li Wei Chen",
-      title: "Executive Director",
-      image: "/assets/leader1.png",
-      bio: "Global development expert and women's rights advocate"
-    },
-    {
-      name: "Maria Rodriguez",
-      title: "Director of Programs",
-      image: "/assets/leader2.png",
-      bio: "Philanthropic strategist focused on gender equality"
-    },
-    {
-      name: "Fatima Al-Rashid",
-      title: "Director of Advocacy",
-      image: "/assets/leader3.png",
-      bio: "Policy expert and international human rights lawyer"
-    },
-    {
-      name: "Josefina Clark",
-      title: "Head of Recruitment",
-      image: "/assets/josefina.png",
-      bio: "Talent acquisition specialist with 15+ years building diverse leadership teams globally"
-    },
-  ];
-
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      
-      <Hero
-        image="/assets/hero-image.png"
-        video="/assets/women-smile.mp4"
-        title="Our Mission"
-        subtitle="To unite and empower women leaders worldwide to drive bold action, invest in equality, and create lasting impact for women and girls everywhere."
-        showCTA={false}
-      />
+    <PageShell
+      title="Our Mission"
+      description="Global Women Rising unites women leaders worldwide to drive bold action, invest in equality, and create lasting change for women and girls everywhere."
+      hero={{
+        image: "/assets/hero-image.png",
+        video: "/assets/women-smile.mp4",
+        kicker: "About us",
+        title: "Our mission",
+        subtitle:
+          "To unite and empower women leaders worldwide to drive bold action, invest in equality, and create lasting impact for women and girls everywhere.",
+        showCTA: false,
+      }}
+    >
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+            <SectionHeading
+              align="left"
+              kicker="Who we are"
+              title="A community with a long horizon"
+              className="!mx-0"
+            />
 
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-serif font-normal mb-8 text-center">
-            Who We Are
-          </h2>
-          <div className="prose prose-lg max-w-none space-y-6 text-foreground">
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Global Women Rising is an international community of visionary women leaders, changemakers, and philanthropists working together to accelerate gender equality and social progress. We believe in the transformative power of women's leadership and collective action.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Through collaborative giving, mentorship, and advocacy, we direct resources and influence toward initiatives that empower women and girls globally. From economic opportunity to education, health to leadership development, we invest in solutions that create systemic change.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded in 2010, we've grown from a small group of committed philanthropists to a global movement of over 15,000 members across 85 countries. Together, we've awarded more than $250 million in grants and impacted the lives of over 2 million women and girls.
-            </p>
+            <Reveal className="space-y-6">
+              <p className="lede">
+                Global Women Rising is an international community of visionary women leaders, changemakers and
+                philanthropists working together to accelerate gender equality.
+              </p>
+              <p className="text-[17px] leading-relaxed text-muted-foreground">
+                Through collaborative giving, mentorship and advocacy, we direct resources and influence toward
+                initiatives that empower women and girls — from economic opportunity and education to health and
+                leadership.
+              </p>
+              <p className="text-[17px] leading-relaxed text-muted-foreground">
+                Founded in 2010, we have grown from a small group of committed philanthropists into a movement of more
+                than 15,000 members across 85 countries, with over $250 million awarded in grants and more than two
+                million lives reached.
+              </p>
+              <div className="hairline my-8" />
+              <div className="grid grid-cols-2 gap-8">
+                {[
+                  { value: "2010", label: "Founded" },
+                  { value: "85", label: "Countries" },
+                  { value: "15,000+", label: "Members" },
+                  { value: "$250M", label: "Granted" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <p className="font-serif text-3xl font-light text-primary">{stat.value}</p>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[.2em] text-muted-foreground">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-card">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-serif font-normal mb-12 text-center">
-            Leadership Team
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {leaders.map((leader) => (
-              <Card key={leader.name} className="text-center" data-testid={`card-leader-${leader.name.toLowerCase().replace(/\s+/g, '-')}`}>
-                <CardHeader>
-                  <div className="flex justify-center mb-4">
-                    <Avatar className="w-32 h-32">
-                      <AvatarImage src={leader.image} alt={leader.name} />
-                      <AvatarFallback>{leader.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                    </Avatar>
-                  </div>
-                  <h3 className="text-xl font-serif font-normal">{leader.name}</h3>
-                  <p className="text-sm text-primary font-medium">{leader.title}</p>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{leader.bio}</p>
-                </CardContent>
-              </Card>
+      {/* Values */}
+      <section className="surface-deep relative overflow-hidden py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            light
+            kicker="What guides us"
+            title="Four commitments we keep returning to"
+          />
+          <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {values.map((value, index) => (
+              <Reveal key={value.title} delay={index * 90} className="glass-dark rounded-3xl p-7">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#f6b8a8]/15 text-[#f6b8a8]">
+                  <Check className="h-4 w-4" />
+                </span>
+                <h3 className="mt-5 font-serif text-xl font-normal text-white">{value.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/65">{value.text}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-serif font-normal mb-6">Our Vision</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                We envision a world where every woman and girl has the opportunity to reach her full potential, where gender equality is a reality, and where women's leadership drives positive change in every sector of society.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-3xl font-serif font-normal mb-6">Our Values</h2>
-              <ul className="space-y-4">
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold">•</span>
-                  <span className="text-muted-foreground">Collective action amplifies individual impact</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold">•</span>
-                  <span className="text-muted-foreground">Women's leadership transforms communities</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold">•</span>
-                  <span className="text-muted-foreground">Strategic philanthropy creates systemic change</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold">•</span>
-                  <span className="text-muted-foreground">Diversity strengthens our movement</span>
-                </li>
-              </ul>
-            </div>
+      {/* Team */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            kicker="The people"
+            title="Leadership team"
+            lede="A small team, deliberately global, supported by regional leads in every country where we fund."
+          />
+
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {leaders.map((leader, index) => (
+              <Reveal key={leader.name} delay={index * 80} className="group text-center">
+                <div className="relative mx-auto w-full overflow-hidden rounded-2xl">
+                  <img
+                    src={leader.image}
+                    alt={leader.name}
+                    loading="lazy"
+                    className="img-zoom h-64 w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08252e]/80 via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-left">
+                    <p className="font-serif text-lg leading-tight text-white">{leader.name}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#f6b8a8]">
+                      {leader.title}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{leader.bio}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-muted">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-serif font-normal mb-6">Annual Reports</h2>
-          <p className="text-muted-foreground mb-8">
-            Download our annual impact reports to learn more about our programs, financials, and the change we're creating together.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="outline" data-testid="button-download-2024">
-              <Download className="w-4 h-4 mr-2" />
-              2024 Impact Report
-            </Button>
-            <Button variant="outline" data-testid="button-download-2023">
-              <Download className="w-4 h-4 mr-2" />
-              2023 Impact Report
-            </Button>
-          </div>
+      {/* Reports */}
+      <section className="surface-soft py-24">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <SectionHeading
+            kicker="Accountability"
+            title="Annual reports"
+            lede="Where the money went, what it funded, and what changed. Published every year, in full."
+          />
+          <Reveal delay={120} className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <a
+              href="/assets/downloaded/leadership-summit.jpg"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground/15 bg-white/70 px-6 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[#c6452c]/40 hover:text-[#c6452c]"
+            >
+              <Download className="h-4 w-4" /> 2025 Impact Report
+            </a>
+            <a
+              href="/assets/downloaded/leadership-summit.jpg"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground/15 bg-white/70 px-6 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[#c6452c]/40 hover:text-[#c6452c]"
+            >
+              <Download className="h-4 w-4" /> 2024 Impact Report
+            </a>
+          </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

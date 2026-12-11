@@ -1,7 +1,6 @@
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { LucideIcon } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { useTilt } from "@/hooks/useTilt";
 
 interface ProgramCardProps {
   icon: LucideIcon;
@@ -9,37 +8,46 @@ interface ProgramCardProps {
   description: string;
   link: string;
   image?: string;
+  index?: number;
 }
 
 export default function ProgramCard({ icon: Icon, title, description, link, image }: ProgramCardProps) {
+  const tilt = useTilt();
+
   return (
-    <Card className="overflow-hidden hover-elevate group hover:scale-105 hover:shadow-xl transition-all duration-300" data-testid={`card-program-${title.toLowerCase().replace(/\s+/g, '-')}`}>
-      {image && (
-        <div className="h-48 overflow-hidden relative">
+    <article
+      ref={tilt.ref}
+      style={tilt.style}
+      {...tilt.handlers}
+      className="tilt-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_20px_50px_-35px_rgba(11,51,63,.55)] backdrop-blur-xl hover:shadow-[0_36px_70px_-40px_rgba(11,51,63,.6)]"
+    >
+      <span aria-hidden="true" className="tilt-sheen" style={tilt.glow} />
+      {image ? (
+        <div className="relative h-52 overflow-hidden">
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            loading="lazy"
+            decoding="async"
+            className="img-zoom h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08252e]/55 via-transparent to-transparent" />
+          <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md">
+            <Icon className="h-5 w-5" />
+          </span>
         </div>
-      )}
-      <CardHeader>
-        <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-          <Icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform duration-300" />
-        </div>
-        <h3 className="text-2xl font-serif font-normal text-foreground group-hover:text-primary transition-colors duration-300">{title}</h3>
-      </CardHeader>
-      <CardContent>
-        <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-          {description}
-        </p>
+      ) : null}
+
+      <div className="flex flex-1 flex-col p-7">
+        <h3 className="font-serif text-2xl font-normal leading-snug text-foreground">{title}</h3>
+        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
         <Link href={link}>
-          <Button variant="ghost" className="p-0 h-auto text-primary hover:translate-x-2 transition-transform duration-300" data-testid={`button-learn-more-${title.toLowerCase().replace(/\s+/g, '-')}`}>
-            Learn More →
-          </Button>
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c6452c] transition-colors hover:text-[#a93822]">
+            Learn more
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </Link>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }

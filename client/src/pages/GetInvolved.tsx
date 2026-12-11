@@ -1,188 +1,278 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Footer from "@/components/Footer";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import { useRef, useState } from "react";
+import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
-import { Heart, Users, UserPlus, Calendar } from "lucide-react";
+import { Heart, Users, UserPlus, Calendar, Loader2, Check, AlertCircle, ArrowRight } from "lucide-react";
+import { submitForm } from "@/lib/forms";
 
+const ways = [
+  {
+    icon: Heart,
+    title: "Join a giving circle",
+    description:
+      "Pool resources with other philanthropists, learn together about effective giving, and decide where the money goes.",
+    interest: "giving-circle",
+    cta: "Express interest",
+  },
+  {
+    icon: UserPlus,
+    title: "Become a mentor",
+    description:
+      "Share your experience with an emerging leader through a structured, well-supported mentorship match.",
+    interest: "mentor",
+    cta: "Apply as mentor",
+  },
+  {
+    icon: Users,
+    title: "Volunteer",
+    description:
+      "Contribute your skills and time to programs, events and advocacy campaigns, remotely or locally.",
+    interest: "volunteer",
+    cta: "See opportunities",
+  },
+  {
+    icon: Calendar,
+    title: "Host an event",
+    description:
+      "Organize a chapter meeting, fundraiser or awareness event. We bring the format, speakers and follow-up.",
+    interest: "host-event",
+    cta: "Start planning",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need to be a philanthropist to join?",
+    a: "No. Giving circles set their own contribution levels, and many members begin with time rather than money — mentoring, volunteering, or hosting.",
+  },
+  {
+    q: "How much time does membership take?",
+    a: "Most members spend two to four hours a month. Circles meet quarterly; mentorship pairs set their own rhythm.",
+  },
+  {
+    q: "Is my contribution tax-deductible?",
+    a: "Yes. Global Women Rising is a registered 501(c)(3) nonprofit, and grants are made through a documented, audited process.",
+  },
+];
 
 export default function GetInvolved() {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    interest: "",
-    message: ""
-  });
+  const formRef = useRef<HTMLDivElement | null>(null);
+  const [formData, setFormData] = useState({ name: "", email: "", interest: "", message: "" });
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [note, setNote] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    toast({
-      title: "Thank you for your interest!",
-      description: "We'll be in touch soon to discuss how you can get involved.",
-    });
-    setFormData({ name: "", email: "", interest: "", message: "" });
+  const chooseWay = (interest: string) => {
+    setFormData((prev) => ({ ...prev, interest }));
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const ways = [
-    {
-      icon: Heart,
-      title: "Join a Giving Circle",
-      description: "Pool resources with other philanthropists to fund high-impact initiatives and learn together about effective giving.",
-      cta: "Express Interest"
-    },
-    {
-      icon: UserPlus,
-      title: "Become a Mentor",
-      description: "Share your expertise and experience with emerging leaders through our global mentorship program.",
-      cta: "Apply as Mentor"
-    },
-    {
-      icon: Users,
-      title: "Volunteer",
-      description: "Contribute your skills and time to support our programs, events, and advocacy campaigns.",
-      cta: "Volunteer Opportunities"
-    },
-    {
-      icon: Calendar,
-      title: "Host an Event",
-      description: "Organize a local chapter meeting, fundraiser, or awareness event in your community.",
-      cta: "Start Planning"
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
+    const result = await submitForm("get-involved", formData);
+    setNote(result.message);
+    if (result.ok) {
+      setState("sent");
+      setFormData({ name: "", email: "", interest: "", message: "" });
+    } else {
+      setState("error");
     }
-  ];
+  };
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      
-      <Hero
-        image="/assets/hero-image.png"
-        video="/assets/programs.mp4"
-        title="Get Involved"
-        subtitle="Join our global community of women leaders, changemakers, and philanthropists. There are many ways to contribute your time, expertise, and resources to advance gender equality."
-        showCTA={false}
-      />
+    <PageShell
+      title="Get Involved"
+      description="Join a giving circle, become a mentor, volunteer, or host an event. There are many ways to contribute to gender equality."
+      hero={{
+        image: "/assets/hero-image.png",
+        video: "/assets/programs.mp4",
+        kicker: "Take part",
+        title: "Get involved",
+        subtitle:
+          "Join a global community of women leaders, changemakers and philanthropists. Contribute your time, expertise or resources — whichever fits your life right now.",
+        showCTA: false,
+      }}
+    >
+      <section className="py-24 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            kicker="Ways to participate"
+            title="Start where you are"
+            lede="Every path leads to the same place: women and girls with more control over their own futures."
+          />
 
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-serif font-normal mb-12 text-center">
-            Ways to Participate
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {ways.map((way) => (
-              <Card key={way.title} className="p-8" data-testid={`card-way-${way.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
-                  <way.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-2xl font-serif font-normal mb-3">{way.title}</h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {way.description}
-                </p>
-                <Button variant="outline" data-testid={`button-${way.title.toLowerCase().replace(/\s+/g, '-')}`}>
+          <div className="mt-16 grid gap-6 md:grid-cols-2">
+            {ways.map((way, index) => (
+              <Reveal
+                key={way.title}
+                delay={index * 90}
+                className="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/70 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(11,51,63,.5)]"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
+                  <way.icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-6 font-serif text-2xl font-normal">{way.title}</h3>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">{way.description}</p>
+                <button
+                  onClick={() => chooseWay(way.interest)}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c6452c]"
+                >
                   {way.cta}
-                </Button>
-              </Card>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-card">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6 text-center">
-            Express Your Interest
-          </h2>
-          <p className="text-muted-foreground mb-12 text-center">
-            Fill out the form below and we'll connect you with the right opportunities based on your interests and expertise.
-          </p>
-
-          <Card className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <Label htmlFor="name">Full Name</Label>
-                <Input
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  required
-                  data-testid="input-name"
-                />
+      <section ref={formRef} className="surface-soft py-24 md:py-28" id="express-interest">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+            <div>
+              <SectionHeading
+                align="left"
+                kicker="Express your interest"
+                title="Tell us a little about you"
+                lede="We read every message. A member of the team will reply within two working days with the next step."
+                className="!mx-0"
+              />
+              <div className="mt-10 space-y-4">
+                {[
+                  "No obligation, no membership fee to start",
+                  "Matched by region, sector and availability",
+                  "Reply within two working days",
+                ].map((line) => (
+                  <p key={line} className="flex items-center gap-3 text-sm text-foreground/75">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    {line}
+                  </p>
+                ))}
               </div>
+            </div>
 
-              <div>
-                <Label htmlFor="email">Email Address</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  required
-                  data-testid="input-email"
-                />
-              </div>
+            <Reveal direction="right">
+              <form
+                onSubmit={handleSubmit}
+                className="glass-strong space-y-5 rounded-[2rem] p-7 md:p-9"
+              >
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="name">Full name</Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                      className="mt-2 h-11 bg-white/80"
+                      data-testid="input-name"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="email">Email address</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required
+                      className="mt-2 h-11 bg-white/80"
+                      data-testid="input-email"
+                    />
+                  </div>
+                </div>
 
-              <div>
-                <Label htmlFor="interest">Area of Interest</Label>
-                <Select
-                  value={formData.interest}
-                  onValueChange={(value) => setFormData({ ...formData, interest: value })}
+                <div>
+                  <Label htmlFor="interest">Area of interest</Label>
+                  <Select
+                    value={formData.interest}
+                    onValueChange={(value) => setFormData({ ...formData, interest: value })}
+                  >
+                    <SelectTrigger id="interest" className="mt-2 h-11 bg-white/80" data-testid="select-interest">
+                      <SelectValue placeholder="Select your primary interest" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="giving-circle">Join a giving circle</SelectItem>
+                      <SelectItem value="mentor">Become a mentor</SelectItem>
+                      <SelectItem value="volunteer">Volunteer</SelectItem>
+                      <SelectItem value="host-event">Host an event</SelectItem>
+                      <SelectItem value="advocacy">Advocacy</SelectItem>
+                      <SelectItem value="other">Something else</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label htmlFor="message">Tell us more</Label>
+                  <Textarea
+                    id="message"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Your background, what you'd like to contribute, and what you're hoping to find…"
+                    rows={5}
+                    required
+                    className="mt-2 bg-white/80"
+                    data-testid="textarea-message"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={state === "sending"}
+                  className="btn-glow h-12 w-full rounded-full bg-[#e8593f] text-sm font-semibold text-white hover:bg-[#d94e35]"
+                  data-testid="button-submit"
                 >
-                  <SelectTrigger id="interest" data-testid="select-interest">
-                    <SelectValue placeholder="Select your primary interest" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="giving-circle">Join a Giving Circle</SelectItem>
-                    <SelectItem value="mentor">Become a Mentor</SelectItem>
-                    <SelectItem value="volunteer">Volunteer</SelectItem>
-                    <SelectItem value="host-event">Host an Event</SelectItem>
-                    <SelectItem value="advocacy">Advocacy</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+                  {state === "sending" ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending…
+                    </>
+                  ) : state === "sent" ? (
+                    <>
+                      <Check className="mr-2 h-4 w-4" /> Sent
+                    </>
+                  ) : (
+                    "Send message"
+                  )}
+                </Button>
 
-              <div>
-                <Label htmlFor="message">Tell Us More</Label>
-                <Textarea
-                  id="message"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Share your background, interests, and how you'd like to contribute..."
-                  rows={5}
-                  data-testid="textarea-message"
-                />
-              </div>
-
-              <Button type="submit" className="w-full" size="lg" data-testid="button-submit">
-                Submit
-              </Button>
-            </form>
-          </Card>
+                {note && state !== "idle" ? (
+                  <p
+                    className={`flex items-start gap-2 text-sm ${
+                      state === "error" ? "text-destructive" : "text-muted-foreground"
+                    }`}
+                  >
+                    {state === "error" ? <AlertCircle className="mt-0.5 h-4 w-4 flex-none" /> : null}
+                    {note}
+                  </p>
+                ) : null}
+              </form>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-serif font-normal mb-6">
-            Questions?
-          </h2>
-          <p className="text-muted-foreground mb-8">
-            Our team is here to help you find the perfect way to contribute to our mission. Reach out anytime.
-          </p>
-          <Button variant="outline" size="lg" data-testid="button-contact-us">
-            Contact Us
-          </Button>
+      <section className="py-24">
+        <div className="mx-auto max-w-3xl px-6">
+          <SectionHeading kicker="Questions" title="Good to know" />
+          <div className="mt-12 space-y-4">
+            {faqs.map((faq, index) => (
+              <Reveal key={faq.q} delay={index * 80} className="glass rounded-2xl p-6">
+                <h3 className="font-medium text-foreground">{faq.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

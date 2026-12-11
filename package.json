@@ -4,9 +4,10 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development tsx server/index.ts",
+    "dev": "tsx server/index.ts",
     "build": "vite build",
-    "start": "node dist/index.js",
+    "preview": "vite preview",
+    "start": "tsx server/index.ts",
     "setup": "npm install && npm run build",
     "check": "tsc"
   },

@@ -1,30 +1,54 @@
-import React, { useState } from 'react';
-import { Link } from 'wouter';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Heart, Users, Briefcase, MapPin, Clock, Filter } from 'lucide-react';
-import JobApplication from '../components/JobApplication';
-import Footer from '../components/Footer';
+import { useMemo, useState } from "react";
+import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Briefcase, MapPin, Clock, Heart, Loader2, Check, AlertCircle, ArrowRight } from "lucide-react";
+import { submitForm } from "@/lib/forms";
 
-const jobPositions = [
+interface Job {
+  id: number;
+  title: string;
+  department: string;
+  type: string;
+  location: string;
+  description: string;
+  requirements: string[];
+  careerPath: string;
+}
+
+const jobs: Job[] = [
   {
     id: 1,
     title: "Women's Crisis Support Counselor",
     department: "Support Services",
     type: "Full-time",
     location: "Remote/Hybrid",
-    description: "💔 Be the voice of hope for women in their darkest moments. Provide emotional support and crisis intervention for women experiencing trauma, domestic violence, or mental health challenges.",
-    requirements: ["Psychology/Social Work degree", "Crisis intervention training", "Empathy and active listening skills"],
-    careerPath: "Counselor → Senior Counselor → Program Manager → Director of Support Services"
+    description:
+      "Be the voice of hope in someone's hardest moment. Provide emotional support and crisis intervention for women experiencing trauma, domestic violence or mental health challenges.",
+    requirements: ["Psychology or social work degree", "Crisis intervention training", "Empathy and active listening"],
+    careerPath: "Counselor → Senior Counselor → Program Manager → Director of Support Services",
   },
   {
     id: 2,
     title: "Community Outreach Coordinator",
     department: "Outreach",
     type: "Full-time",
-    location: "Field Work",
-    description: "🤝 Reach out to vulnerable women in communities, organize support groups, and be the bridge that connects them to life-changing resources.",
-    requirements: ["Community development experience", "Cultural sensitivity", "Strong communication skills"],
-    careerPath: "Coordinator → Senior Coordinator → Regional Manager → VP of Outreach"
+    location: "Field work",
+    description:
+      "Reach women in their own communities, organize support groups, and act as the bridge to resources that change lives.",
+    requirements: ["Community development experience", "Cultural sensitivity", "Strong communication"],
+    careerPath: "Coordinator → Senior Coordinator → Regional Manager → VP of Outreach",
   },
   {
     id: 3,
@@ -32,9 +56,10 @@ const jobPositions = [
     department: "Healthcare",
     type: "Full-time",
     location: "On-site",
-    description: "🩺 Heal hearts and minds by developing trauma-informed care programs for women survivors of abuse and violence. Your expertise saves lives.",
-    requirements: ["Healthcare background", "Trauma-informed care certification", "Program development skills"],
-    careerPath: "Specialist → Lead Specialist → Program Director → Chief Medical Officer"
+    description:
+      "Design and deliver trauma-informed care programs for women survivors of abuse and violence.",
+    requirements: ["Healthcare background", "Trauma-informed certification", "Program development"],
+    careerPath: "Specialist → Lead Specialist → Program Director → Chief Medical Officer",
   },
   {
     id: 4,
@@ -42,9 +67,10 @@ const jobPositions = [
     department: "Administration",
     type: "Part-time",
     location: "Remote",
-    description: " Support our mission from behind the scenes by maintaining accurate records that help us track our impact on women's lives worldwide.",
-    requirements: ["Attention to detail", "Computer proficiency", "Data accuracy skills"],
-    careerPath: "Clerk → Senior Clerk → Data Manager → Operations Director"
+    description:
+      "Keep the records that let us track our impact accurately and report honestly to members and funders.",
+    requirements: ["Attention to detail", "Computer proficiency", "Data accuracy"],
+    careerPath: "Clerk → Senior Clerk → Data Manager → Operations Director",
   },
   {
     id: 5,
@@ -52,9 +78,10 @@ const jobPositions = [
     department: "Finance",
     type: "Full-time",
     location: "Hybrid",
-    description: " Ensure every dollar donated goes toward empowering women. Manage finances that directly fund life-changing programs and support services.",
-    requirements: ["Finance/Accounting degree", "Budget management experience", "Financial analysis skills"],
-    careerPath: "Manager → Senior Manager → Finance Director → Chief Financial Officer"
+    description:
+      "Manage the finances that fund our programs, and make sure every dollar is traceable from donor to outcome.",
+    requirements: ["Finance or accounting degree", "Budget management", "Financial analysis"],
+    careerPath: "Manager → Senior Manager → Finance Director → CFO",
   },
   {
     id: 6,
@@ -62,9 +89,10 @@ const jobPositions = [
     department: "Events",
     type: "Part-time",
     location: "Remote",
-    description: " Create inspiring virtual experiences that bring women together, share stories of triumph, and build a global community of support.",
-    requirements: ["Event planning experience", "Virtual platform knowledge", "Creative thinking"],
-    careerPath: "Coordinator → Senior Coordinator → Events Manager → Director of Events"
+    description:
+      "Produce online gatherings that feel like rooms, not webinars — from the first invite to the follow-up.",
+    requirements: ["Event planning experience", "Virtual platform fluency", "Creative thinking"],
+    careerPath: "Coordinator → Senior Coordinator → Events Manager → Director of Events",
   },
   {
     id: 7,
@@ -72,9 +100,10 @@ const jobPositions = [
     department: "Administration",
     type: "Part-time",
     location: "Remote",
-    description: " Be the organizational backbone that keeps our leadership focused on changing women's lives. Your support enables greater impact.",
-    requirements: ["Administrative experience", "Excellent communication", "Time management skills"],
-    careerPath: "Assistant → Senior Assistant → Executive Assistant → Operations Manager"
+    description:
+      "Keep our leadership focused on the work: scheduling, correspondence and the hundred small details that hold a week together.",
+    requirements: ["Administrative experience", "Excellent communication", "Time management"],
+    careerPath: "Assistant → Senior Assistant → Executive Assistant → Operations Manager",
   },
   {
     id: 8,
@@ -82,9 +111,10 @@ const jobPositions = [
     department: "Support Services",
     type: "Part-time",
     location: "Remote",
-    description: "💬 Be the first point of contact for women seeking help. Your compassionate responses can be the first step in someone's healing journey.",
-    requirements: ["Customer service experience", "Empathetic communication", "Multi-tasking abilities"],
-    careerPath: "Assistant → Senior Assistant → Support Manager → Director of Support"
+    description:
+      "Be the first point of contact for women seeking help. A calm, clear reply can be the first step of someone's recovery.",
+    requirements: ["Customer service experience", "Empathy", "Multi-tasking"],
+    careerPath: "Assistant → Senior Assistant → Support Manager → Director of Support",
   },
   {
     id: 9,
@@ -92,19 +122,21 @@ const jobPositions = [
     department: "Volunteer",
     type: "Volunteer",
     location: "Remote",
-    description: "📞 Answer the call when someone needs you most. Provide immediate emotional support to women in crisis and connect them with life-saving resources.",
-    requirements: ["Compassionate nature", "Good listening skills", "Availability for training"],
-    careerPath: "Volunteer → Team Lead → Volunteer Coordinator → Program Manager"
+    description:
+      "Answer the call when someone needs it most. Full training provided; shifts are three hours, twice a month.",
+    requirements: ["Compassionate nature", "Good listening", "Availability for training"],
+    careerPath: "Volunteer → Team Lead → Volunteer Coordinator → Program Manager",
   },
   {
     id: 10,
     title: "Women's Empowerment Workshop Facilitator",
     department: "Programs",
     type: "Part-time",
-    location: "Various Locations",
-    description: " Lead transformational workshops on self-esteem, financial literacy, and life skills for women rebuilding their lives after trauma.",
-    requirements: ["Workshop facilitation experience", "Women's issues knowledge", "Public speaking skills"],
-    careerPath: "Facilitator → Senior Facilitator → Program Manager → Director of Programs"
+    location: "Various locations",
+    description:
+      "Lead workshops on self-esteem, financial literacy and life skills for women rebuilding their lives after trauma.",
+    requirements: ["Workshop facilitation", "Women's issues knowledge", "Public speaking"],
+    careerPath: "Facilitator → Senior Facilitator → Program Manager → Director of Programs",
   },
   {
     id: 11,
@@ -112,263 +144,277 @@ const jobPositions = [
     department: "Volunteer",
     type: "Volunteer",
     location: "Flexible",
-    description: " Be the guiding light in someone's journey to healing. Provide one-on-one mentoring support to women rebuilding their lives after trauma or abuse.",
-    requirements: ["Life experience", "Mentoring skills", "Commitment to helping others"],
-    careerPath: "Volunteer Mentor → Senior Mentor → Mentor Coordinator → Program Director"
+    description:
+      "Be a steady presence for a woman rebuilding hers. One hour a month, matched by region and ambition.",
+    requirements: ["Life experience", "Mentoring skills", "Commitment to showing up"],
+    careerPath: "Mentor → Senior Mentor → Mentor Coordinator → Program Director",
   },
   {
     id: 12,
-    title: "Student Intern - Social Impact",
+    title: "Student Intern — Social Impact",
     department: "Student Programs",
     type: "Internship",
     location: "Remote/Hybrid",
-    description: "🎓 Start your career by making a difference. Learn while contributing to programs that empower women globally. Perfect for students passionate about social change.",
+    description:
+      "Start your career by making a difference. Work across programs while contributing to work that matters.",
     requirements: ["Currently enrolled student", "Passion for women's rights", "Eagerness to learn"],
-    careerPath: "Intern → Junior Associate → Program Coordinator → Program Manager",
-    isStudent: true
-  }
+    careerPath: "Intern → Junior Associate → Program Coordinator → Director of Programs",
+  },
 ];
 
-const departments = ["All", "Support Services", "Outreach", "Healthcare", "Administration", "Finance", "Events", "Programs", "Volunteer", "Student Programs"];
+const departments = ["All", ...Array.from(new Set(jobs.map((job) => job.department)))];
 
-const Careers: React.FC = () => {
-  const [selectedDepartment, setSelectedDepartment] = useState("All");
-  const [selectedJob, setSelectedJob] = useState<any>(null);
-  const [showApplication, setShowApplication] = useState(false);
+const PERSONAL_DOMAINS = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "aol.com", "proton.me", "protonmail.com", "zoho.com", "mail.com", "yandex.com"];
+const SCHOOL_HINTS = [".edu", ".k12", ".ac.", ".university", ".college", ".school", "student.", "alumni."];
 
-  // Check URL for filter parameter
-  React.useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const filterParam = urlParams.get('filter');
-    if (filterParam && departments.includes(filterParam)) {
-      setSelectedDepartment(filterParam);
+function isStudentRole(title: string) {
+  return title.toLowerCase().includes("student") || title.toLowerCase().includes("intern");
+}
+
+function isPersonalEmail(email: string) {
+  const value = email.toLowerCase();
+  if (PERSONAL_DOMAINS.some((domain) => value.endsWith(domain))) return true;
+  return !SCHOOL_HINTS.some((hint) => value.includes(hint));
+}
+
+export default function Careers() {
+  const [department, setDepartment] = useState("All");
+  const [activeJob, setActiveJob] = useState<Job | null>(null);
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [note, setNote] = useState("");
+
+  const filtered = useMemo(
+    () => (department === "All" ? jobs : jobs.filter((job) => job.department === department)),
+    [department],
+  );
+
+  const openJob = (job: Job) => {
+    setActiveJob(job);
+    setForm({ name: "", email: "", phone: "", message: "" });
+    setState("idle");
+    setNote("");
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!activeJob || state === "sending") return;
+
+    if (isStudentRole(activeJob.title) && !isPersonalEmail(form.email)) {
+      setState("error");
+      setNote("Student roles require a personal email address (not a school or university address).");
+      return;
     }
-  }, []);
 
-  const filteredJobs = selectedDepartment === "All" 
-    ? jobPositions 
-    : jobPositions.filter(job => job.department === selectedDepartment);
-
-  const handleApplyClick = (job: any) => {
-    setSelectedJob(job);
-    setShowApplication(true);
+    setState("sending");
+    const result = await submitForm("job-application", { ...form, role: activeJob.title });
+    setNote(result.message);
+    setState(result.ok ? "sent" : "error");
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500">
-        <div className="absolute inset-0 bg-black/20" />
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{
-            backgroundImage: 'url("https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80")',
-          }}
-        />
-        
-        <div className="relative z-10 container mx-auto px-4 py-16">
-          {/* Back Button */}
-          <Link href="/">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-2 text-white/90 hover:text-white mb-8 transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Back to Home
-            </motion.button>
-          </Link>
+    <PageShell
+      title="Careers & Volunteering"
+      description="Open roles and volunteer opportunities at Global Women Rising — support services, outreach, programs and more."
+      hero={{
+        image: "/assets/hero-image.png",
+        kicker: "Work with us",
+        title: "Join our mission",
+        subtitle:
+          "Every role here touches a life. Every application could be the start of someone's healing. Bring your compassion and your craft.",
+        showCTA: false,
+      }}
+    >
+      <section className="py-24 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            align="left"
+            kicker="Open positions"
+            title="Where you could make a difference"
+            className="!mx-0"
+          />
 
-          <div className="text-center text-white">
-            <motion.img 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              src="/assets/glb-careers-logo.png" 
-              alt="Global Women Rising Logo" 
-              className="mx-auto mb-6 h-24 w-auto drop-shadow-lg"
-            />
-            <motion.h1 
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-5xl font-bold mb-4"
+          <div className="mt-10 flex flex-wrap gap-2">
+            {departments.map((item) => (
+              <button
+                key={item}
+                onClick={() => setDepartment(item)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[.12em] transition-all ${
+                  department === item
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "border border-foreground/10 bg-white/60 text-muted-foreground backdrop-blur hover:border-[#c6452c]/30 hover:text-[#c6452c]"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((job, index) => (
+              <Reveal
+                key={job.id}
+                delay={(index % 3) * 80}
+                className="group flex h-full flex-col rounded-3xl border border-white/70 bg-white/70 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(11,51,63,.5)]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-serif text-xl font-normal leading-snug">{job.title}</h3>
+                  {job.type === "Volunteer" ? <Heart className="h-5 w-5 flex-none text-[#e8593f]" /> : null}
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-medium uppercase tracking-[.1em] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Briefcase className="h-3.5 w-3.5" /> {job.department}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5" /> {job.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" /> {job.type}
+                  </span>
+                </div>
+
+                <p className="mt-4 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {job.description}
+                </p>
+
+                <button
+                  onClick={() => openJob(job)}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#c6452c]"
+                >
+                  Apply now <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </Reveal>
+            ))}
+          </div>
+
+          {filtered.length === 0 ? (
+            <p className="py-20 text-center text-muted-foreground">No roles in this department right now.</p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="surface-soft py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="glass-strong rounded-[2rem] p-10 text-center md:p-14">
+            <h2 className="font-serif text-3xl font-light md:text-4xl">Not seeing your role?</h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              We keep a small file of people we would love to work with. Send a note about what you do and how you would
+              like to help, and we will keep it on hand.
+            </p>
+            <a
+              href="mailto:hr@globalwomenrising.org?subject=Introduction"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e8593f] px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
-              Join Our Mission
-            </motion.h1>
-            <motion.p 
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-xl max-w-3xl mx-auto leading-relaxed"
-            >
-               Every role here touches a life. Every application could be the start of someone's healing journey. 
-              Join us in creating a world where every woman feels valued, supported, and empowered to rise. 
-              <br /><br />
-               <em>"Your compassion today becomes someone's hope tomorrow."</em>
-            </motion.p>
+              Write to our team <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Job Listings Section */}
-      <div className="container mx-auto px-4 py-16">
-        {!showApplication ? (
-          <>
-            {/* Department Filter */}
-            <motion.div 
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="mb-12"
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <Filter className="w-5 h-5 text-purple-600" />
-                <h2 className="text-2xl font-bold text-gray-800">Filter by Department</h2>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                {departments.map((dept) => (
-                  <button
-                    key={dept}
-                    onClick={() => setSelectedDepartment(dept)}
-                    className={`px-6 py-3 rounded-full font-medium transition-all ${
-                      selectedDepartment === dept
-                        ? 'bg-purple-600 text-white shadow-lg'
-                        : 'bg-white text-gray-600 hover:bg-purple-50 border border-gray-200'
-                    }`}
-                  >
-                    {dept}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
+      <Dialog open={Boolean(activeJob)} onOpenChange={(open) => !open && setActiveJob(null)}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl font-normal">
+              Apply: {activeJob?.title}
+            </DialogTitle>
+            <DialogDescription>
+              {activeJob?.department} · {activeJob?.location} · {activeJob?.type}
+            </DialogDescription>
+          </DialogHeader>
 
-            {/* Job Cards */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredJobs.map((job, index) => (
-                <motion.div
-                  key={job.id}
-                  initial={{ y: 50, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-                >
-                  <div className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-800 mb-2 group-hover:text-purple-600 transition-colors">
-                          {job.title}
-                        </h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center gap-1">
-                            <Briefcase className="w-4 h-4" />
-                            {job.department}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <MapPin className="w-4 h-4" />
-                            {job.location}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-4 h-4" />
-                            {job.type}
-                          </span>
-                        </div>
-                        {job.isStudent && (
-                          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-3">
-                            <p className="text-sm text-blue-700 font-medium">
-                              ⚠️ Student Application Notice: Please use your personal email address only. 
-                              Do not use your school/university email for applications.
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                      {job.type === 'Volunteer' && (
-                        <Heart className="w-6 h-6 text-pink-500 flex-shrink-0" />
-                      )}
-                    </div>
-                    
-                    <p className="text-gray-600 mb-4 line-clamp-3">{job.description}</p>
-                    
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-gray-800 mb-2">Requirements:</h4>
-                      <ul className="text-sm text-gray-600 space-y-1">
-                        {job.requirements.map((req, idx) => (
-                          <li key={idx} className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full" />
-                            {req}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-gray-800 mb-2">Career Path:</h4>
-                      <p className="text-sm text-purple-600 bg-purple-50 p-3 rounded-lg">
-                        {job.careerPath}
-                      </p>
-                    </div>
-                    
-                    <button
-                      onClick={() => handleApplyClick(job)}
-                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105"
-                    >
-                      Apply Now
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
+          {state === "sent" ? (
+            <div className="py-6 text-center">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#e8593f]/10 text-[#c6452c]">
+                <Check className="h-6 w-6" />
+              </span>
+              <p className="mt-4 font-serif text-xl">Application received</p>
+              <p className="mt-2 text-sm text-muted-foreground">{note}</p>
             </div>
-          </>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="max-w-4xl mx-auto">
-              <button
-                onClick={() => setShowApplication(false)}
-                className="flex items-center gap-2 text-purple-600 hover:text-purple-700 mb-6 transition-colors"
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="rounded-xl bg-muted/60 p-4 text-xs leading-relaxed text-muted-foreground">
+                <p className="font-medium text-foreground">Career path</p>
+                <p className="mt-1">{activeJob?.careerPath}</p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="apply-name">Full name</Label>
+                  <Input
+                    id="apply-name"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="mt-1.5"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="apply-phone">Phone</Label>
+                  <Input
+                    id="apply-phone"
+                    required
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="mt-1.5"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="apply-email">Email</Label>
+                <Input
+                  id="apply-email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="mt-1.5"
+                />
+                {activeJob && isStudentRole(activeJob.title) ? (
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    Student roles: please use a personal email, not a school address.
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <Label htmlFor="apply-message">Why this role?</Label>
+                <Textarea
+                  id="apply-message"
+                  rows={4}
+                  required
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="mt-1.5"
+                  placeholder="A short note about your experience and what draws you to this work…"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                disabled={state === "sending"}
+                className="h-11 w-full rounded-full bg-[#e8593f] text-sm font-semibold text-white hover:bg-[#d94e35]"
               >
-                <ArrowLeft className="w-5 h-5" />
-                Back to Job Listings
-              </button>
-              
-              <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
-                <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                  Apply for: {selectedJob?.title}
-                </h2>
-                <div className="flex items-center gap-6 text-gray-600 mb-6">
-                  <span className="flex items-center gap-2">
-                    <Briefcase className="w-5 h-5" />
-                    {selectedJob?.department}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5" />
-                    {selectedJob?.location}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Clock className="w-5 h-5" />
-                    {selectedJob?.type}
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-6">{selectedJob?.description}</p>
-                
-                <div className="bg-purple-50 p-4 rounded-lg mb-6">
-                  <h3 className="font-semibold text-purple-800 mb-2">Your Career Journey:</h3>
-                  <p className="text-purple-700">{selectedJob?.careerPath}</p>
-                </div>
-              </div>
-              
-              <JobApplication selectedPosition={selectedJob?.title} />
-            </div>
-          </motion.div>
-        )}
-      </div>
+                {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit application"}
+              </Button>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+              {note && state === "error" ? (
+                <p className="flex items-start gap-2 text-xs text-destructive">
+                  <AlertCircle className="mt-0.5 h-4 w-4 flex-none" /> {note}
+                </p>
+              ) : null}
+
+              <p className="text-center text-[11px] text-muted-foreground">
+                Prefer email? Write to{" "}
+                <a href="mailto:hr@globalwomenrising.org" className="font-medium text-[#c6452c]">
+                  hr@globalwomenrising.org
+                </a>
+              </p>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
+    </PageShell>
   );
-};
-
-export default Careers;
+}

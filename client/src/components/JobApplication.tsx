@@ -31,11 +31,11 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
     message: ''
   });
   const [showModal, setShowModal] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   // Form validation
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Full name is required';
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
@@ -50,12 +50,12 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
   };
 
   // Check if position is student-related
-  const isStudentPosition = (role) => {
+  const isStudentPosition = (role: string) => {
     return role && role.toLowerCase().includes('student');
   };
 
   // Check if email is personal (not educational)
-  const isPersonalEmail = (email) => {
+  const isPersonalEmail = (email: string) => {
     const educationalDomains = [
       '.edu', '.k12', '.ac.', '.university', '.college', '.school',
       'student.', 'alumni.', '.edu.', '.ac.uk', '.ac.ca', '.ac.au'
@@ -81,7 +81,7 @@ const JobApplication: React.FC<JobApplicationProps> = ({ selectedPosition }) => 
   };
 
   // Handle form submission
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
       setShowModal(true);
@@ -112,7 +112,7 @@ Message: ${formData.message}`;
 
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
+    visible: (i: number) => ({
       opacity: 1,
       y: 0,
       transition: { 
@@ -270,7 +270,7 @@ Message: ${formData.message}`;
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    rows="4"
+                    rows={4}
                     placeholder="Tell us about your interest and relevant experience..."
                   />
                 </div>
