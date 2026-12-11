@@ -1,5 +1,6 @@
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { useTilt } from "@/hooks/useTilt";
 
 interface EventCardProps {
   title: string;
@@ -25,9 +26,16 @@ function badge(date: string, startsAt?: string) {
 
 export default function EventCard({ title, date, location, description, image, startsAt }: EventCardProps) {
   const { month, day } = badge(date, startsAt);
+  const tilt = useTilt();
 
   return (
-    <article className="group grid overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_18px_50px_-38px_rgba(11,51,63,.5)] backdrop-blur-xl transition-all duration-500 hover:shadow-[0_30px_60px_-40px_rgba(11,51,63,.55)] md:grid-cols-[minmax(0,18rem)_1fr]">
+    <article
+      ref={tilt.ref}
+      style={tilt.style}
+      {...tilt.handlers}
+      className="tilt-card group grid overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_18px_50px_-38px_rgba(11,51,63,.5)] backdrop-blur-xl hover:shadow-[0_30px_60px_-40px_rgba(11,51,63,.55)] md:grid-cols-[minmax(0,18rem)_1fr]"
+    >
+      <span aria-hidden="true" className="tilt-sheen" style={tilt.glow} />
       <div className="relative h-56 overflow-hidden md:h-full">
         {image ? (
           <img

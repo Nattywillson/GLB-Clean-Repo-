@@ -535,6 +535,84 @@
   }
 }
 
+/* ============================================================
+   Editorial line reveal, page transitions, tilt, globe
+   ============================================================ */
+
+/* Word / line reveal for headings */
+.rt-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+
+.rt-word-inner {
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform .8s cubic-bezier(.22,1,.36,1), opacity .8s ease;
+  will-change: transform;
+}
+
+.rt.is-visible .rt-word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Route transition */
+.page-transition {
+  animation: pageIn .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Pointer tilt + light sheen */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out, box-shadow .5s ease;
+  will-change: transform;
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  mix-blend-mode: soft-light;
+}
+
+/* Globe */
+.globe-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globePing 3s ease-out infinite;
+}
+
+@keyframes globePing {
+  0% { transform: scale(.5); opacity: .5; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.globe-arc {
+  animation: dashFlow 6s linear infinite;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -180; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-word-inner { transform: none !important; opacity: 1 !important; }
+}
+
 /* Motion, but gently */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

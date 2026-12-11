@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { useTilt } from "@/hooks/useTilt";
 
 interface ProgramCardProps {
   icon: LucideIcon;
@@ -11,8 +12,16 @@ interface ProgramCardProps {
 }
 
 export default function ProgramCard({ icon: Icon, title, description, link, image }: ProgramCardProps) {
+  const tilt = useTilt();
+
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_20px_50px_-35px_rgba(11,51,63,.55)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_36px_70px_-40px_rgba(11,51,63,.6)]">
+    <article
+      ref={tilt.ref}
+      style={tilt.style}
+      {...tilt.handlers}
+      className="tilt-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_20px_50px_-35px_rgba(11,51,63,.55)] backdrop-blur-xl hover:shadow-[0_36px_70px_-40px_rgba(11,51,63,.6)]"
+    >
+      <span aria-hidden="true" className="tilt-sheen" style={tilt.glow} />
       {image ? (
         <div className="relative h-52 overflow-hidden">
           <img

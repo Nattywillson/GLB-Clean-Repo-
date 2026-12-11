@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
+import RevealText from "@/components/RevealText";
 
 interface SectionHeadingProps {
   kicker?: string;
@@ -29,13 +30,23 @@ export default function SectionHeading({
           {kicker}
         </p>
       ) : null}
-      <h2
-        className={`mt-5 font-serif font-light leading-[1.06] text-balance text-4xl md:text-5xl lg:text-[3.4rem] ${
-          light ? "text-white" : "text-foreground"
-        }`}
-      >
-        {title}
-      </h2>
+      {typeof title === "string" ? (
+        <RevealText
+          as="h2"
+          text={title}
+          className={`mt-5 font-serif font-light leading-[1.06] text-balance text-4xl md:text-5xl lg:text-[3.4rem] ${
+            light ? "text-white" : "text-foreground"
+          }`}
+        />
+      ) : (
+        <h2
+          className={`mt-5 font-serif font-light leading-[1.06] text-balance text-4xl md:text-5xl lg:text-[3.4rem] ${
+            light ? "text-white" : "text-foreground"
+          }`}
+        >
+          {title}
+        </h2>
+      )}
       {lede ? (
         <p
           className={`mt-6 text-lg leading-relaxed text-pretty ${centered ? "mx-auto" : ""} ${

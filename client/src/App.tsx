@@ -8,6 +8,7 @@ import TawkToChat from "@/components/TawkToChat";
 import ScrollProgress from "@/components/ScrollProgress";
 import FloatingActionButton from "@/components/FloatingActionButton";
 import ScrollToTop from "@/components/ScrollToTop";
+import PageTransition from "@/components/PageTransition";
 import { useScrollAnimations } from "@/hooks/useScrollAnimations";
 import { useCanonicalUrl } from "@/hooks/useCanonicalUrl";
 import "@/styles/enhanced-ux.css";
@@ -70,7 +71,9 @@ function App() {
         <Toaster />
         <TawkToChat />
         <FloatingActionButton />
-        <Router />
+        <PageTransition>
+          <Router />
+        </PageTransition>
       </TooltipProvider>
     </QueryClientProvider>
   );

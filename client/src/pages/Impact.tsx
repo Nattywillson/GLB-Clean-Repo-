@@ -2,7 +2,16 @@ import PageShell from "@/components/PageShell";
 import ImpactMetrics from "@/components/ImpactMetrics";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import GlobeReach from "@/components/GlobeReach";
+import GivingProgress, { type GivingGoal } from "@/components/GivingProgress";
 import { Globe, TrendingUp, Users, Download, Quote } from "lucide-react";
+
+const fundingGoals: GivingGoal[] = [
+  { label: "Giving Circle Fund", value: 72, detail: "$1.8M of a $2.5M goal" },
+  { label: "Mentorship Cohort 2026", value: 84, detail: "252 of 300 pairs matched" },
+  { label: "Advocacy Campaign Fund", value: 61, detail: "$915k of a $1.5M goal" },
+  { label: "Scholarship Endowment", value: 45, detail: "$4.5M of $10M pledged" },
+];
 
 const metrics = [
   { value: "15,000+", label: "Members worldwide" },
@@ -91,26 +100,49 @@ export default function Impact() {
       <section className="py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading kicker="Global reach" title="Where the work happens" />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {[
-              { Icon: Globe, value: "85", label: "Countries with active programs" },
-              { Icon: TrendingUp, value: "250+", label: "Organizations funded" },
-              { Icon: Users, value: "15,000+", label: "Active members" },
-            ].map(({ Icon, value, label }, index) => (
-              <Reveal key={label} delay={index * 100} className="glass rounded-3xl p-8 text-center">
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary/8 text-primary">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <p className="mt-5 font-serif text-4xl font-light text-primary">{value}</p>
-                <p className="mt-2 text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">{label}</p>
+          <div className="mt-14 grid items-center gap-10 lg:grid-cols-2">
+            <Reveal direction="left" className="glass-strong rounded-[2rem] p-5">
+              <GlobeReach />
+              <p className="mt-1 text-center text-[11px] font-semibold uppercase tracking-[.18em] text-muted-foreground">
+                Each dot is a place a member calls home
+              </p>
+            </Reveal>
+            <div className="grid gap-5">
+              {[
+                { Icon: Globe, value: "85", label: "Countries with active programs" },
+                { Icon: TrendingUp, value: "250+", label: "Organizations funded" },
+                { Icon: Users, value: "15,000+", label: "Active members" },
+              ].map(({ Icon, value, label }, index) => (
+                <Reveal key={label} delay={index * 100} className="glass flex items-center gap-5 rounded-3xl p-6">
+                  <span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-primary/8 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-serif text-3xl font-light text-primary">{value}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">{label}</p>
+                  </div>
+                </Reveal>
+              ))}
+              <Reveal delay={150} className="rounded-3xl border border-border/70 bg-white/60 p-6 backdrop-blur">
+                <p className="text-[15px] leading-relaxed text-muted-foreground">
+                  Our members and programs span six continents — from rural villages to major metropolitan areas —
+                  creating impact where it is needed most, led by the women who live there.
+                </p>
               </Reveal>
-            ))}
+            </div>
           </div>
-          <Reveal delay={150} className="mt-10 rounded-3xl border border-border/70 bg-white/60 p-8 text-center backdrop-blur">
-            <p className="mx-auto max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
-              Our members and programs span six continents — from rural villages to major metropolitan areas — creating
-              impact where it is needed most, led by the women who live there.
-            </p>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHeading
+            kicker="Funding goals"
+            title="Where this year's giving stands"
+            lede="Live progress toward the commitments we made for 2026. Every bar is money already moved or pledged by members."
+          />
+          <Reveal delay={120} className="mt-14 glass-strong rounded-[2rem] p-8 md:p-12">
+            <GivingProgress goals={fundingGoals} />
           </Reveal>
         </div>
       </section>

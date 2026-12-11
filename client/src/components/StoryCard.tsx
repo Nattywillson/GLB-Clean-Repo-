@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
+import { useTilt } from "@/hooks/useTilt";
 
 interface StoryCardProps {
   title: string;
@@ -12,9 +13,17 @@ interface StoryCardProps {
 }
 
 export default function StoryCard({ title, excerpt, category, date, image, slug, readTime }: StoryCardProps) {
+  const tilt = useTilt();
+
   return (
     <Link href={`/stories/${slug}`} className="group block h-full" data-testid={`card-story-${slug}`}>
-      <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_18px_50px_-38px_rgba(11,51,63,.5)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_32px_60px_-40px_rgba(11,51,63,.55)]">
+      <article
+        ref={tilt.ref}
+        style={tilt.style}
+        {...tilt.handlers}
+        className="tilt-card flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/70 shadow-[0_18px_50px_-38px_rgba(11,51,63,.5)] backdrop-blur-xl hover:shadow-[0_32px_60px_-40px_rgba(11,51,63,.55)]"
+      >
+        <span aria-hidden="true" className="tilt-sheen" style={tilt.glow} />
         <div className="relative h-52 overflow-hidden">
           <img
             src={image}

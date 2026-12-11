@@ -1,5 +1,8 @@
+import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import Lightbox from "@/components/Lightbox";
+import StatsMarquee from "@/components/StatsMarquee";
 import ImpactMetrics from "@/components/ImpactMetrics";
 import ProgramCard from "@/components/ProgramCard";
 import MemberSpotlight from "@/components/MemberSpotlight";
@@ -86,6 +89,8 @@ const gallery = [
 ];
 
 export default function Home() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
   usePageMeta({
     title: "Global Women Rising — Empowering Women to Rise, Lead, and Thrive",
     description:
@@ -309,18 +314,25 @@ export default function Home() {
                 key={image.src + index}
                 delay={index * 70}
                 direction="scale"
-                className={`group relative overflow-hidden rounded-2xl ${image.span ?? ""}`}
+                className={`relative ${image.span ?? ""}`}
               >
-                <img
-                  src={image.src}
-                  alt={image.label}
-                  loading="lazy"
-                  className="img-zoom h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08252e]/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[.18em] text-white/90">
-                  {image.label}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(index)}
+                  aria-label={`View ${image.label} larger`}
+                  className="group relative block h-full w-full overflow-hidden rounded-2xl text-left"
+                >
+                  <img
+                    src={image.src}
+                    alt={image.label}
+                    loading="lazy"
+                    className="img-zoom h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08252e]/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span className="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[.18em] text-white/90">
+                    {image.label}
+                  </span>
+                </button>
               </Reveal>
             ))}
           </div>
@@ -378,6 +390,8 @@ export default function Home() {
         </div>
       </section>
 
+      <StatsMarquee />
+
       {/* Closing CTA */}
       <section className="relative overflow-hidden surface-deep">
         <div className="relative mx-auto max-w-5xl px-6 py-28 text-center md:py-36">
@@ -405,6 +419,15 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {lightbox !== null ? (
+        <Lightbox
+          items={gallery}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onChange={setLightbox}
+        />
+      ) : null}
 
       <Footer />
     </div>
